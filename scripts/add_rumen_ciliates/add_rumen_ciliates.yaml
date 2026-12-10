@@ -1,0 +1,24 @@
+# Used by: add_rumen_ciliates.sh
+#
+#   - pandas + openpyxl : read the RCG_450 summary .xlsx (filter_genomes.py,
+#                         generate_sample_ids.py, rename_xlsx_genomes.py,
+#                         parse_genome_xlsx.py)
+#   - curl, wget        : figshare download (download, gtf steps)
+#   - unzip             : RCG_450.pep.zip / RCG_450.gtf.zip
+#
+# Create + use:
+#   conda env create -f add_rumen_ciliates.yaml
+#   conda activate add_rumen_ciliates
+#   bash add_rumen_ciliates.sh
+name: add_rumen_ciliates
+channels:
+  - conda-forge
+  - bioconda
+  - defaults
+dependencies:
+  - python=3.10
+  - pandas
+  - openpyxl
+  - curl
+  - wget
+  - unzip

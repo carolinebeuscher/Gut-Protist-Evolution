@@ -1,12 +1,22 @@
 #!/usr/bin/env python
 """
-Parses raw InterProScan TSV and produces a per-gene summary table including GO terms.
+Converts a raw InterProScan TSV into a per-gene summary table with one column
+per member database, plus InterPro accessions and GO terms.
 
-Usage: 
-python clean_interpro.py \\ 
-    path/to/fasta \\
-    path/to/interproscan/tsv
+Input:  the proteome FASTA that was annotated, and its raw InterProScan TSV
+Output: per-gene TSV written to stdout (columns Gene, CDD-IPR, Coils, FunFam,
+        Gene3D, MobiDBLite, NCBIfam, PANTHER, Pfam, PIRSF, PRINTS, SFLD,
+        SMART, SUPERFAMILY, Interpro, GO)
+
+Usage:
+    python clean_interpro.py \
+        path/to/proteome.faa \
+        path/to/<sample>_interproscan.tsv > <sample>_interprosum.tsv
+
+Every gene in the FASTA gets a row, so genes with no hits are kept with "-" in
+every column. Repeated hits to the same entry are written as "ID (count)".
 """
+
 
 from Bio import SeqIO
 import sys

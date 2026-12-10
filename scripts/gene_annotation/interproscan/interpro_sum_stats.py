@@ -1,22 +1,23 @@
 #!/usr/bin/env python3
 """
-Compares gene_count for InterPro domains between two groups (e.g. FL vs HA)
-within a taxonomic subset of the InterProScan summary table.
+Tests every InterPro domain for a difference in gene_count between two groups
+(default HA vs FL) within one taxonomic subset, using Welch's t-test and
+Mann-Whitney U with BH correction.
 
-Runs both Welch's t-test and Mann-Whitney U test, with Benjamini-Hochberg
-FDR correction applied across all domains.
-
-Outputs two TSVs:
-    {output_prefix}_ttest.tsv
-    {output_prefix}_mannwhitney.tsv
+Input:  combined InterPro table (interpro_summary.py output)
+Output: two TSVs, {output}_ttest.tsv and {output}_mannwhitney.tsv, one row
+        per domain with group summary stats, log2fc, test statistic, p-value,
+        BH p-value and significant_bh
 
 Usage:
-    python3 interpro_sum_stats.py \\
-        --input        all_interpro_summary.tsv \\
-        --group        Metamonada \\
-        --group-col    phylum \\
-        --compare-col  host_association \\
-        --output       metamonad_fl_ha
+    python3 interpro_sum_stats.py \
+        --input       all_interpro_summary.tsv \
+        --group       Metamonada \
+        --group-col   phylum \
+        --compare-col host_association \
+        --output      Metamonada
+
+log2fc = log2((mean_HA + 1) / (mean_FL + 1)), so positive = higher in HA.
 
   --group-col   : column to subset on          (default: phylum)
   --group       : value inside group-col that you want to sort by 

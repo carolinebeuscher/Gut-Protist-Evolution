@@ -1,13 +1,20 @@
 #!/bin/bash
+# Runs KofamScan (via Apptainer) to assign KEGG Orthology (KO) numbers to the
+# proteins in a single proteome.
+#
+# Input:  proteome FASTA (.faa), KofamScan Apptainer image, KOfam profiles,
+#         KO list
+# Output: <basename>_ko_annotations.tsv (detail-tsv format) in the output
+#         directory
+#
+# Usage:
+#     kofam.sh \
+#         path/to/proteome.faa \
+#         path/to/output/directory \
+#         path/to/kofam.sif \
+#         path/to/kofam/profiles \
+#         path/to/ko_list
 
-#Runs KofamScan for gene annotation on a single FAA file.
-
-#Usage: kofam.sh \
-#    path/to/proteome.faa \
-#    path/to/output/directory \
-#    path/to/kofam.sif \
-#    path/to/kofam/profiles \
-#    path/to/list/of/kos
 set -euo pipefail
 
 #set variables

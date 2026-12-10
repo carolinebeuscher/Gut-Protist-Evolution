@@ -1,21 +1,23 @@
 #!/usr/bin/env python3
 """
-Adds host_association, aerotolerance, and sample_id columns to a taxonomy TSV using:
-  - taxonomy.tsv      : tsv output from get_taxonomy
-  - HA_list.txt       : list of host-associated species (one species per line)
-        - if a species isn't in here, labeled as FL
-  - aerobic_list.txt  : list of aerobic species (one species per line)
-        - if a species isn't in here, labeled as anaerobic
-  - sample_key.tsv    : maps basenames to species name (sample_id<TAB>species)
-        - if a species isn't in here, labeled as NA
+Builds grouping_key.tsv by adding sample_id, host_association (HA/FL) and
+aerotolerance columns to the taxonomy table.
+
+Input:  taxonomy TSV (ncbi_taxonomy.py), HA species list, aerobic species
+        list, sample key (sample_id<TAB>species)
+Output: grouping_key.tsv: sample_id, the taxonomy columns, host_association,
+        aerotolerance
 
 Usage:
-    python3 add_clustering.py \\
-        taxonomy_raw.tsv \\
-        HA_list.txt \\
-        aerobic_list.txt \\
-        sample_key.tsv \\
+    python3 add_clustering.py \
+        taxonomy_raw.tsv \
+        HA_list.txt \
+        aerobic_list.txt \
+        sample_key.tsv \
         grouping_key.tsv
+
+Species not in HA_list.txt are labelled FL; species not in aerobic_list.txt
+are labelled anaerobic; species not in sample_key.tsv get sample_id NA.
 """
 
 import sys

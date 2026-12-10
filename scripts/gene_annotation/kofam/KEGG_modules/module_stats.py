@@ -1,26 +1,30 @@
 #!/usr/bin/env python3
 """
-Computes per-module statistics comparing functional vs non-functional counts
-across grouping variables
-
+Tests every KEGG module for a difference in how often it is functional
+between groups. For each grouping column, with BH correction.
 For each module x grouping column combination runs:
   - Fisher's exact test (odds ratio + p-value) if there's 2 groups
   - >Chi-squared test (statistic + p-value) of there's >2 groups
 
-A row is written only when at least one group has >=2 samples with non-NaN
-functional values. If a module is significant on more than one column,
-multiple rows are written.
+Input:  per-module functionality TSVs ({module}_functionality.tsv),
+        pathway_module_ko.tsv (build_kegg_pathway_table.py)
+Output: one TSV, one row per module x grouping column, with per-group counts,
+        test statistic, p-value, BH p-value, significant_bh and the top
+        missing KOs
 
 Usage:
-    python3 module_stats.py \\
-        --module-files M00001_functionality.tsv M00002_functionality.tsv ... \\
-        --pathway-module-ko pathway_module_ko.tsv \\
-        --output module_stats.tsv \\
-        --alpha 0.05 \\
-        --top-kos 5 \\
-        --grouping-cols host_association aerotolerance phylum class order
+    python3 module_stats.py \
+        --module-files M00001_functionality.tsv M00002_functionality.tsv ... \
+        --pathway-module-ko pathway_module_ko.tsv \
+        --output module_stats.tsv \
+        [--grouping-cols host_association aerotolerance phylum] \
+        [--subset-col clade_1 --subset-value Metamonada] \
+        [--alpha 0.05] [--top-kos 5]
 
+Only modules with at least 2 groups of >= 2 samples and some variation are
+tested.
 """
+
 
 import sys
 import os
@@ -88,6 +92,19 @@ def load_pathway_info(pathway_module_ko):
 
 
 ### Statistical tests ###
+
+def bh_correct(pvals):
+    """Benjamini-Hochberg FDR correction, input order preserved."""
+    n = len(pvals)
+    order = sorted(range(n), key=lambda i: pvals[i])
+    adjusted = [1.0] * n
+    running_min = 1.0
+    for rank in range(n - 1, -1, -1):
+        i = order[rank]
+        running_min = min(running_min, pvals[i] * n / (rank + 1))
+        adjusted[i] = min(running_min, 1.0)
+    return adjusted
+
 
 def fisher_test(group_a, group_b):
     """
@@ -199,8 +216,6 @@ def analyse_module(rows, grouping_cols, alpha, n_top):
             # 100% or 0% functional)
             continue
 
-        sig = "yes" if p < alpha else "no"
-
         # Identify the more dysfunctional group (lowest proportion of functional=True)
         rates = {label: sum(vals) / len(vals)
                  for label, vals in valid_groups.items()}
@@ -212,10 +227,12 @@ def analyse_module(rows, grouping_cols, alpha, n_top):
         results.append({
             "grouping_col":       col,
             "groups_compared":    groups_compared,
-            "sig":                sig,
+            "group_n":            ";".join(f"{l}={len(valid_groups[l])}" for l in group_labels),
+            "group_pct_functional": ";".join(
+                f"{l}={round(100 * rates[l], 1)}" for l in group_labels),
             "stat_name":          stat_name,
             "stat_value":         round(stat, 6),
-            "p_value":            round(p, 6),
+            "p_value":            p,
             "dysfunctional_group": dysfunctional_group,
             "sig_KOs":            missing_kos,
         })
@@ -242,66 +259,68 @@ def main():
                         default=DEFAULT_GROUPING_COLS,
                         help="Columns to test (default: {})".format(
                              " ".join(DEFAULT_GROUPING_COLS)))
+    parser.add_argument("--subset-col",         default=None,
+                        help="Column to restrict samples by (e.g. clade_1)")
+    parser.add_argument("--subset-value",       default=None,
+                        help="Keep only samples whose --subset-col equals this "
+                             "(case-insensitive, e.g. Metamonada)")
     args = parser.parse_args()
+    if bool(args.subset_col) != bool(args.subset_value):
+        parser.error("--subset-col and --subset-value go together")
 
     print("Loading pathway info...", file=sys.stderr)
     pathway_info = load_pathway_info(args.pathway_module_ko)
 
     out_cols = [
         "module_id", "module_name", "pathway_ids", "pathway_names",
-        "grouping_col", "groups_compared",
-        "sig", "stat_name", "stat_value", "p_value",
+        "grouping_col", "groups_compared", "group_n", "group_pct_functional",
+        "stat_name", "stat_value", "p_value", "p_value_bh", "significant_bh",
         "dysfunctional_group", "sig_KOs",
     ]
 
-    rows_written = 0
+    all_rows = []
+    for module_file in sorted(args.module_files):
+        # Derive module_id from filename: M00001_functionality.tsv -> M00001
+        module_id = os.path.basename(module_file).replace("_functionality.tsv", "")
 
+        rows = load_functionality_tsv(module_file)
+        if args.subset_col:
+            want = args.subset_value.strip().lower()
+            rows = [r for r in rows
+                    if r.get(args.subset_col, "").strip().lower() == want]
+        if not rows:
+            continue
+
+        info        = pathway_info.get(module_id, {})
+        for res in analyse_module(rows, args.grouping_cols, args.alpha, args.top_kos):
+            res.update({
+                "module_id":     module_id,
+                "module_name":   info.get("module_name", "NA"),
+                "pathway_ids":   ",".join(info.get("pathway_ids",   ["NA"])),
+                "pathway_names": ",".join(info.get("pathway_names", ["NA"])),
+            })
+            all_rows.append(res)
+
+    # BH across modules, separately for each grouping column
+    by_col = defaultdict(list)
+    for r in all_rows:
+        by_col[r["grouping_col"]].append(r)
+    for rows_col in by_col.values():
+        for r, padj in zip(rows_col, bh_correct([r["p_value"] for r in rows_col])):
+            r["p_value_bh"]     = round(padj, 6)
+            r["significant_bh"] = "yes" if padj < args.alpha else "no"
+            r["p_value"]        = round(r["p_value"], 6)
+
+    all_rows.sort(key=lambda r: (r["grouping_col"], r["p_value_bh"]))
     with open(args.output, "w") as fh:
         fh.write("\t".join(out_cols) + "\n")
+        for r in all_rows:
+            fh.write("\t".join(str(r[c]) for c in out_cols) + "\n")
 
-        for module_file in sorted(args.module_files):
-            # Derive module_id from filename: M00001_functionality.tsv -> M00001
-            module_id = os.path.basename(module_file).replace("_functionality.tsv", "")
-            print("  Processing {}...".format(module_id), file=sys.stderr)
-
-            rows = load_functionality_tsv(module_file)
-            if not rows:
-                print("    WARNING: empty file, skipping", file=sys.stderr)
-                continue
-
-            info        = pathway_info.get(module_id, {})
-            module_name = info.get("module_name", "NA")
-            pathway_ids = ",".join(info.get("pathway_ids",   ["NA"]))
-            pathway_nms = ",".join(info.get("pathway_names", ["NA"]))
-
-            results = analyse_module(rows, args.grouping_cols, args.alpha, args.top_kos)
-
-            if not results:
-                print("    No testable grouping columns found", file=sys.stderr)
-                continue
-
-            for res in results:
-                row = {
-                    "module_id":           module_id,
-                    "module_name":         module_name,
-                    "pathway_ids":         pathway_ids,
-                    "pathway_names":       pathway_nms,
-                    "grouping_col":        res["grouping_col"],
-                    "groups_compared":     res["groups_compared"],
-                    "sig":                 res["sig"],
-                    "stat_name":           res["stat_name"],
-                    "stat_value":          res["stat_value"],
-                    "p_value":             res["p_value"],
-                    "dysfunctional_group": res["dysfunctional_group"],
-                    "sig_KOs":             res["sig_KOs"],
-                }
-                fh.write("\t".join(str(row[c]) for c in out_cols) + "\n")
-                rows_written += 1
-
-    sig_count = sum(1 for r in open(args.output)
-                    if "\tyes\t" in r)
-    print("Done. {} rows written ({} significant at alpha={}).".format(
-          rows_written, sig_count, args.alpha), file=sys.stderr)
+    where = (f" ({args.subset_col} == {args.subset_value})" if args.subset_col else "")
+    n_sig = sum(r["significant_bh"] == "yes" for r in all_rows)
+    print(f"Done{where}. {len(all_rows)} module x column row(s), {n_sig} "
+          f"significant (BH < {args.alpha}) -> {args.output}", file=sys.stderr)
 
 
 if __name__ == "__main__":

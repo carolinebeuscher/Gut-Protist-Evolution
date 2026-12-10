@@ -1,17 +1,17 @@
 #!/usr/bin/env python3
 """
-Left-joins two TSV files on specified key columns.
+Left-joins two TSV files on a key column from each.
 
-All rows from the left file are kept. Matching rows from the right file are
-appended. Non-matching rows get NA for all right-file columns.
-Duplicate key columns from the right file are dropped.
+Input:  left TSV, right TSV, name of the key column in each
+Output: TSV with every left row plus the matching right columns (NA where
+        there is no match; the right key column is dropped)
 
 Usage:
-    python3 join_tsv.py \\
-        left.tsv \\
-        right.tsv \\
-        left_key_col \\
-        right_key_col \\
+    python3 join_tsv.py \
+        left.tsv \
+        right.tsv \
+        left_key_col \
+        right_key_col \
         output.tsv
 """
 

@@ -1,21 +1,24 @@
 #!/usr/bin/env python3
 """
-Merge per-lineage dbCAN CAZyme stats TSVs into one wide-format table.
+Merges the per-lineage dbcan_stats.py tables into one wide table, so each
+CAZyme family's results can be compared across lineages side by side.
 
-For each CAZyme family ID in a provided list, finds matching rows across all
-input TSVs and merges them into a single output table with one column set per
-lineage. Families with all-zero means across every lineage are dropped.
-
+Input:  text file listing per-lineage dbcan_stats.py TSVs (one path per line);
+        optional list of CAZyme family IDs to keep
+Output: one wide TSV, one row per CAZyme family, with each lineage's stats
+        columns prefixed by its label
 
 Usage:
-    python3 all_dbcan_stats.py \\
-        --tsv-list   paths/to/dbcan_stats TSV.txt \\
-        --cazyme-list optional/list/of/cazyme_ids.txt \\
-        --output     combined_dbcan_stats.tsv \\
-        [--labels    Metamonada,Amoebozoa,Apicomplexa]
+    python3 all_dbcan_stats.py \
+        --tsv-list    dbcan_stats_paths.txt \
+        --output      all_lineages_dbcan_stats.tsv \
+        [--cazyme-list cazyme_ids.txt] \
+        [--labels      Metamonada,Amoebozoa,Apicomplexa]
 
-if cazyme_ids.txt is not included, all families present in any TSV are included
-
+Without --cazyme-list every family in any TSV is included. Families whose
+means are zero in every lineage are dropped. Lineage labels are inferred from
+file names (e.g. Metamonada_dbcan_stats.tsv -> Metamonada) unless --labels is
+given.
 """
 
 import argparse

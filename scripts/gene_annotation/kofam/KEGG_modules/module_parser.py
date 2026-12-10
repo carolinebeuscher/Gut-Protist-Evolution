@@ -1,14 +1,19 @@
 #! /usr/bin/env python
 """
-KEGG module parser compares KOs of a given module and KOs of a given species to 
-determine if module is functional in given sample.
+Decides whether one KEGG module is functional in one species by evaluating
+the module's KO definition (AND/OR logic) against the KOs that species has.
+
+Input:  KofamScan output TSV for one species, text file with the module's KO
+        definition string
+Output: one tab-separated line to stdout: functional (True/False), missing
+        KOs, present KOs
 
 Usage:
-python module_parser.py -1 kofam_output.tsv -2 list_of_kos_in_module.txt
-
-Example: 
-python module_parser.py -1 ./Plac_prot_ko_annotations.tsv -2 ./hist_biosyn.txt
+    python module_parser.py \
+        -1 <sample>_ko_annotations.tsv \
+        -2 module_definition.txt
 """
+
 
 
 import csv
@@ -107,14 +112,8 @@ def parse_kegg_module(module_str: str) -> str:
 
     #remove optional KOs
     module_KOs = re.sub(r'-K\d{5}', '', module_KOs)
-
-    # "--" is KEGG's placeholder for a step with no assigned KO (a spontaneous
-    # or uncharacterized reaction) — treat it as automatically satisfied by
-    # dropping it entirely, rather than leaving it as an invalid operand in
-    # the eval'd boolean expression. Matched only as a standalone token (not
-    # preceded/followed by a non-space char) so it doesn't touch anything else.
+    # remove unassigned KOs
     module_KOs = re.sub(r'(?<!\S)--(?!\S)', '', module_KOs)
-
     # Clean up empty parentheses like ()
     module_KOs = re.sub(r'\(\s*\)', '', module_KOs)
     # Normalize whitespace
@@ -124,6 +123,8 @@ def parse_kegg_module(module_str: str) -> str:
     module_KOs = module_KOs.replace(' ', ' and ')
     module_KOs = module_KOs.replace(',', ' or ')
     module_KOs = module_KOs.replace('+', ' and ')
+
+    #-- (double hyphen) typically signifies a missing or unassigned function, pathway link, or gene assignment for a specific organism or data point within the database's network
 
     return module_KOs
 

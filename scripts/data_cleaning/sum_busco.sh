@@ -1,6 +1,16 @@
 #!/bin/bash
-# for macOS
-# Usage: bash sum_busco.sh short_summary*.txt
+# Collects the completeness numbers from BUSCO short-summary files into one
+# table.
+#
+# Input:  one or more BUSCO short_summary*.txt files
+# Output: TSV written to stdout: inputfile_name, %_complete,
+#         %_complete_singlecopy, %_complete_duplicate, %_fragmented, %_missing,
+#         total_number
+#
+# Usage:
+#     bash sum_busco.sh short_summary*.txt > busco_summary.tsv
+#
+# Files without a BUSCO summary line are skipped with a warning (stderr).
 
 echo -e "inputfile_name\t%_complete\t%_complete_singlecopy\t%_complete_duplicate\t%_fragmented\t%_missing\ttotal_number"
 

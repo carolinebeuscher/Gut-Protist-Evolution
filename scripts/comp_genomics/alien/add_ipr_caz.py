@@ -1,22 +1,21 @@
 #!/usr/bin/env python3
-
 """
-Add InterPro domain annotations and dbCAN CAZyme annotations to an alien
-index TSV by matching the alien 'query' column to:
-  - 'Gene' column in an InterProScan summary TSV
-  - 'gene' column in a dbCAN overview txt file
+Adds InterPro domain columns (and optionally dbCAN CAZyme families) to alien
+index tables by matching gene IDs.
+    --cols picks which InterProScan columns to add (default Interpro).
 
-Note:
-    --dbcan is optional; omit it to skip dbCAN annotation
-    --cols option lets you add other IPR columns (ex:  --cols Interpro Pfam)
-
-Output is named like: Gint_alien_ipr.tsv
+Input:  one or more alien TSVs, the matching *_interprosum.tsv files (same
+        order), optional matching dbCAN files
+Output: one <sample>_alien_ipr.tsv per alien file (next to the alien file, or
+        in --outdir)
 
 Usage:
-  python3 add_ipr_to_alien.py \
-      --alien Gint_alien.tsv \
-      --ipr Gint_prot.fasta_sum.tsv \
-      --dbcan Gint_prot_overview_dbcan.txt
+    python3 add_ipr_caz.py \
+        --alien Gint_alien.tsv \
+        --ipr   Gint_interprosum.tsv \
+        [--dbcan Gint_dbcan.txt] \
+        [--cols Interpro Pfam] \
+        [--outdir annotated_alien/]
 """
 
 import argparse

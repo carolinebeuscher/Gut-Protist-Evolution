@@ -1,12 +1,17 @@
 #!/bin/bash
-
-#Runs Diamond BLAST on a single FAA file.
-
-#Usage: diamond.sh \
-#    path/to/proteome.faa \
-#    path/to/output/directory \
-#    path/to/diamond/database \
-#    path/to/temporary/directory
+# Runs the two DIAMOND blastp searches the alien index needs for one proteome:
+# a self search and a search against a reference database (e.g. nr).
+#
+# Input:  proteome FASTA (.faa), DIAMOND database, temp directory
+# Output: <outdir>/<basename>/<basename>_BS.out (self hits) and
+#         <basename>_BN.out (database hits, with taxids)
+#
+# Usage:
+#     diamond.sh \
+#         path/to/proteome.faa \
+#         path/to/output/directory \
+#         path/to/diamond/database \
+#         path/to/temporary/directory
 
 set -euo pipefail
 #need diamond env

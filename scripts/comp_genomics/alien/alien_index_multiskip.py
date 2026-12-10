@@ -1,7 +1,8 @@
 #! /usr/bin/env python
-
 """
-Runs an alien index to hypothesize if HGT has occurred. 
+Calculates an alien index score for every gene, comparing its best hit
+outside the recipient lineage with its best hit inside it, to flag possible
+horizontal gene transfer (HGT).
 
 requires a simple diamond self blast (bn):
     JUST USE OUTFMT 6 no extras. It's important the bitscore is the last column of the self blast or this doesn't work
@@ -20,15 +21,14 @@ and a more structured diamond blast with the following format:
         max target seqs can be larger if desired but I do not recommend smaller.
         Default of 25 is much too low for valid inference.
 
-Usage: 
-    python alien_index_multiskip.py \\
-        -bs "path/to/self/blast" \\
-        -bn "path/to/nr or nr_cluster_seq blast" \\
-        -r "Recipient taxonomy ID(s)" \\
-        -s "Self taxonomy ID(s) to skip" \\
-        -t "optional/path/to/ete3/ncbi/taxonomy/sqlite/db" \\
-        -o "path/to/output/file" \\
-        -e "path/to/file/with/taxids/to/exclude"
+Usage:
+    python alien_index_multiskip.py \
+        -bs sample_BS.out \
+        -bn sample_BN.out \
+        -r  2759 \
+        -s  5741,42740 \
+        -o  sample_alien.tsv \
+        [-t path/to/taxa.sqlite] [-e exclude_taxids.txt]
 
 """
 

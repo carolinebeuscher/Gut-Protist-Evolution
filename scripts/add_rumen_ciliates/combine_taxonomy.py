@@ -1,39 +1,28 @@
 #!/usr/bin/env python3
 """
-Combines the existing grouping_key.tsv with the output of parse_genome_xlsx.py
-(new genomes) into one final grouping_key.tsv, keeping every column from both
-(including the new genome_type column).
+Builds the new grouping_key.tsv: the original grouping key plus the new
+genomes, with host_association and aerotolerance set for the new genomes.
 
-Unlike the original version of this script, this does NOT route through
-add_clustering.py — that would drop sample_id and re-derive it from
-sample_key.tsv's per-species lookup, which collapses every genome of the same
-species onto one (comma-joined) sample_id. Since generate_sample_ids.py +
-rename_xlsx_genomes.py already gave every new genome its own correct,
-per-row sample_id, this script keeps that as-is and instead computes
-host_association/aerotolerance directly — the same HA_list/aerobic_list
-species lookup add_clustering.py uses.
-
-If a new genome's species already has a row in the old grouping_key.tsv, the
-new row is DROPPED and the old row is kept — the old, curated entry wins.
-(Pair this with filter_representative_genomes.py upstream, which already
-narrows the new genomes down to one per species, so at most one new row can
-ever be dropped per species.)
-
-Old rows get a constant genome_type (see [old_genome_type]) since the old
-grouping_key.tsv predates that column.
-
-Output columns:
-    sample_id, species, genus, family, order, class, phylum, domain,
-    clade_1, clade_2, clade_3, host_association, aerotolerance, genome_type
+Input:  original grouping_key.tsv, new rows from parse_genome_xlsx.py, and
+        species lists HA.txt and aerobic.txt (one species per line)
+Output: combined grouping_key.tsv (sample_id, species, genus, family, order,
+        class, phylum, domain, clade_1, clade_2, clade_3, host_association,
+        aerotolerance, genome_type)
 
 Usage:
-    python3 combine_taxonomy.py \\
-        input_files/grouping_key.tsv \\
-        new_genomes_taxonomy.tsv \\
-        input_files/HA.txt \\
-        input_files/aerobic.txt \\
-        combined_grouping_key.tsv \\
+    python3 combine_taxonomy.py \
+        og_grouping_key.tsv \
+        new_groupings.tsv \
+        HA.txt \
+        aerobic.txt \
+        grouping_key.tsv \
         [old_genome_type]        # default: monoculture
+
+New species in HA.txt are HA, otherwise FL; in aerobic.txt are aerobic,
+otherwise anaerobic. If a new genome's species is already in the original
+key, the new genome is dropped and the original row kept. Original rows get
+genome_type = old_genome_type, unless the original key already has a
+genome_type column. Stops if a sample ID appears twice.
 """
 
 import sys
@@ -57,20 +46,24 @@ def load_set(path):
         return {line.strip() for line in fh if line.strip()}
 
 
-def read_tsv_rows(path, expected_header):
+def read_tsv_rows(path, expected_header, also_ok=()):
+    """Read a TSV whose header must be expected_header (or one of also_ok).
+    Returns (header, rows)."""
     with open(path) as fh:
         header = fh.readline().rstrip("\n").split("\t")
-        if header != expected_header:
+        if header != expected_header and header not in also_ok:
+            allowed = "\n  or:       ".join(str(h) for h in also_ok)
             sys.exit(f"ERROR: unexpected header in {path}.\n"
                       f"  expected: {expected_header}\n"
-                      f"  found:    {header}")
+                      + (f"  or:       {allowed}\n" if also_ok else "")
+                      + f"  found:    {header}")
         rows = []
         for line in fh:
             line = line.rstrip("\n")
             if not line:
                 continue
             rows.append(line.split("\t"))
-    return rows
+    return header, rows
 
 
 def main():
@@ -86,13 +79,20 @@ def main():
     output_path     = sys.argv[5]
     old_genome_type = sys.argv[6] if len(sys.argv) > 6 else "monoculture"
 
-    old_rows = read_tsv_rows(old_path, OLD_HEADER)
-    new_rows = read_tsv_rows(new_path, NEW_HEADER)
+    # The old key may already have a genome_type column (e.g. it is itself
+    # the output of an earlier combine) — keep its values in that case.
+    old_header, old_rows = read_tsv_rows(old_path, OLD_HEADER, also_ok=[OUT_HEADER])
+    _, new_rows = read_tsv_rows(new_path, NEW_HEADER)
+    old_has_type = old_header == OUT_HEADER
     ha_species      = load_set(ha_path)
     aerobic_species = load_set(aerobic_path)
 
     # old: sample_id..aerotolerance kept as-is; append constant genome_type
-    old_out = [row + [old_genome_type] for row in old_rows]
+    if old_has_type:
+        old_out = [row[:len(OUT_HEADER)] + [""] * (len(OUT_HEADER) - len(row))
+                   for row in old_rows]
+    else:
+        old_out = [row + [old_genome_type] for row in old_rows]
     old_species = {row[1] for row in old_out}
 
     # new: sample_id..clade_3 kept as-is (cols 0:11), genome_type at 11;
@@ -133,7 +133,14 @@ def main():
     print(f"Wrote {len(old_out)} old + {len(new_out)} new = "
           f"{len(old_out) + len(new_out)} rows to {output_path}",
           file=sys.stderr)
-    print(f"  old rows tagged genome_type='{old_genome_type}'", file=sys.stderr)
+    if old_has_type:
+        counts = {}
+        for row in old_out:
+            counts[row[-1]] = counts.get(row[-1], 0) + 1
+        print(f"  old key already had genome_type — kept as-is: {counts}",
+              file=sys.stderr)
+    else:
+        print(f"  old rows tagged genome_type='{old_genome_type}'", file=sys.stderr)
     print(f"  new rows: {len(new_out) - len(unmatched_ha)} HA / "
           f"{len(unmatched_ha)} FL (not in {ha_path})", file=sys.stderr)
     print(f"  new rows: {len(new_out) - len(unmatched_aero)} aerobic / "

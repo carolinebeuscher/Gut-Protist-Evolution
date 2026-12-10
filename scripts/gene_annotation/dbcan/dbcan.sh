@@ -1,13 +1,17 @@
 #!/bin/bash
-
-#Runs dbcan for gene annotation on a single FAA file.
-
-#Usage: dbcan.sh \
-#    path/to/proteome.faa \
-#    path/to/output/directory \
-#    path/to/bind/directory \
-#    path/to/dbcan.sif \
-#    path/to/dbcan/protein/directory
+# Runs run_dbcan (via Apptainer) to annotate CAZymes in a single proteome.
+#
+# Input:  proteome FASTA (.faa), dbCAN database directory, dbCAN Apptainer image
+# Output: dbCAN results in the output directory, prefixed "<basename>_"
+#         (including <basename>_overview.txt)
+#
+# Usage:
+#     dbcan.sh \
+#         path/to/proteome.faa \
+#         path/to/output/directory \
+#         path/to/bind/directory \
+#         path/to/dbcan.sif \
+#         path/to/dbcan/database/directory
 
 
 #set variables

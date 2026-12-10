@@ -1,26 +1,31 @@
 #!/usr/bin/env python3
 """
-Compares orthogroup gene counts across groupings using:
-    - Mann-Whitney U for 2 groups
-    - Kruskal-Wallis for > 2 groups
-with Benjamini-Hochberg FDR correction across all orthogroups.
+Tests every orthogroup for a difference in gene count between groups
+(Mann-Whitney U for 2 groups, Kruskal-Wallis for more), with BH correction,
+for one or more grouping columns.
 
-Groupings can be any column in grouping_key.tsv 
+log2fc = log2((mean_HA + 1) / (mean_FL + 1)) for host_association.
 
-Output: one TSV per grouping column, written to --outdir. The column set
-depends on how many unique labels that grouping column has:
+Input:  Orthogroups.GeneCount.tsv (OrthoFinder), grouping_key.tsv
+Output: one TSV per grouping column (orthogroups_{col}.tsv in --outdir), or
+        one file with --output; one row per orthogroup with test, p-value,
+        BH p-value, significant_bh, per-group stats (and log2fc for 2 groups)
 
 Usage:
-    python3 orthogroup_stats.py \\
-        --orthogroups   Orthogroups.GeneCount.tsv \\
-        --grouping-key  grouping_key.tsv \\
-        --outdir        orthogroup_stats/ \\
-        --grouping-cols taxonomic_group host_association aerotolerance \\
-        --min-samples   2 \\
-        --min-nonzero   2
+    python3 orthogroup_stats.py \
+        --orthogroups   Orthogroups.GeneCount.tsv \
+        --grouping-key  grouping_key.tsv \
+        --outdir        orthogroup_stats/ \
+        --grouping-cols taxonomic_group host_association
 
-Install dependencies:
-    pip install scipy
+    One lineage only:
+    python3 orthogroup_stats.py \
+        --orthogroups   Orthogroups.GeneCount.tsv \
+        --grouping-key  grouping_key.tsv \
+        --subset-col clade_1 --subset-value Metamonada \
+        --grouping-cols host_association \
+        --output        Metamonada_orthogroups.tsv
+
 """
 
 import argparse
@@ -223,8 +228,18 @@ def main():
                         help="Orthogroups.GeneCount.tsv from OrthoFinder")
     parser.add_argument("--grouping-key",  required=True,
                         help="grouping_key.tsv from add_clustering rule")
-    parser.add_argument("--outdir",        required=True,
-                        help="Directory to write one TSV per grouping column")
+    parser.add_argument("--outdir",        default=None,
+                        help="Directory to write one TSV per grouping column "
+                             "(orthogroups_{col}.tsv)")
+    parser.add_argument("--output",        default=None,
+                        help="Write to this single file instead of --outdir "
+                             "(requires exactly one --grouping-cols)")
+    parser.add_argument("--subset-col",    default=None,
+                        help="grouping_key.tsv column to restrict samples by "
+                             "(e.g. clade_1, phylum)")
+    parser.add_argument("--subset-value",  default=None,
+                        help="Keep only samples whose --subset-col equals this "
+                             "(e.g. Metamonada)")
     parser.add_argument("--grouping-cols", nargs="+", default=DEFAULT_GROUPING_COLS,
                         help="Columns to test, or the special pseudo-column "
                              "'taxonomic_group' (default: {})".format(
@@ -239,11 +254,23 @@ def main():
                              "'significant_bh' column (default: 0.05)")
     args = parser.parse_args()
 
-    os.makedirs(args.outdir, exist_ok=True)
+    if bool(args.outdir) == bool(args.output):
+        parser.error("give exactly one of --outdir or --output")
+    if args.output and len(args.grouping_cols) != 1:
+        parser.error("--output needs exactly one --grouping-cols")
+    if bool(args.subset_col) != bool(args.subset_value):
+        parser.error("--subset-col and --subset-value go together")
+    if args.outdir:
+        os.makedirs(args.outdir, exist_ok=True)
+    else:
+        os.makedirs(os.path.dirname(os.path.abspath(args.output)), exist_ok=True)
 
-    # Load data
+    # Load data (the subset column is loaded too, if one is given)
     print("Loading grouping key...", file=sys.stderr)
-    grouping = load_grouping_key(args.grouping_key, args.grouping_cols)
+    load_cols = list(args.grouping_cols)
+    if args.subset_col and args.subset_col not in load_cols:
+        load_cols.append(args.subset_col)
+    grouping = load_grouping_key(args.grouping_key, load_cols)
     print(f"  {len(grouping)} samples loaded", file=sys.stderr)
 
     print("Loading orthogroups...", file=sys.stderr)
@@ -258,6 +285,15 @@ def main():
               file=sys.stderr)
 
     matched_species = [sp for sp in species_ids if sp in grouping]
+
+    if args.subset_col:
+        matched_species = [sp for sp in matched_species
+                           if grouping[sp].get(args.subset_col, "NA") == args.subset_value]
+        print(f"  Subset {args.subset_col} == {args.subset_value}: "
+              f"{len(matched_species)} species", file=sys.stderr)
+        if not matched_species:
+            print(f"WARNING: no species have {args.subset_col} == "
+                  f"{args.subset_value} — outputs will be empty", file=sys.stderr)
 
     base_cols = ["orthogroup", "test", "groups_compared",
                  "stat_value", "p_value", "p_value_bh", "significant_bh"]
@@ -278,7 +314,7 @@ def main():
         qualifying_labels = sorted(l for l, n in label_counts.items()
                                    if n >= args.min_samples)
 
-        outpath = os.path.join(args.outdir, f"orthogroups_{col}.tsv")
+        outpath = args.output or os.path.join(args.outdir, f"orthogroups_{col}.tsv")
 
         if len(qualifying_labels) < 2:
             print(f"  Skipping '{col}' — fewer than 2 groups with >= "

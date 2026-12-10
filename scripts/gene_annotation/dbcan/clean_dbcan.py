@@ -16,7 +16,13 @@ And it outputs:
                 If predictions differ
 
 Usage: 
-clean_dbcan.py dbcan_out/$prefix"_overview.txt" > $prefix"_dbcan.txt"
+python clean_dbcan.py dbcan_out/<sample>_overview.txt > <sample>_dbcan.txt
+
+Multi-domain genes (predictions containing "+") get every family found by any
+tool, joined with "+". If the tools disagree on a single-domain gene and the
+families don't collapse to the same parent family, an "ERROR: Disagreement"
+line is printed to stdout (so it ends up in the output file) and the gene is
+skipped.
 """
 
 import sys
@@ -38,7 +44,9 @@ def main():
                                 hmmer_parsed = [e.split('(')[0] for e in hmmer.split('+')]
                                 dbcan_parsed = [e.split('_')[0] for e in dbcan.split('+')]
                                 diamond_parsed = [e for e in diamond.split('+') if "." not in e]
-                                all_ids = list(set(hmmer_parsed + dbcan_parsed + diamond_parsed))
+                                # dict.fromkeys removes duplicates but keeps tool order
+                                # (set() order is random per run, so names/classes changed)
+                                all_ids = list(dict.fromkeys(hmmer_parsed + dbcan_parsed + diamond_parsed))
                                 if "-" in all_ids:
                                         all_ids.remove('-')
 

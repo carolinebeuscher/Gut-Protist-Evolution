@@ -1,15 +1,20 @@
 #!/usr/bin/env python3
-
 """
 Compare domain statistics across multiple lineage TSV files.
 For each domain_id in a provided list, finds matching rows across all input TSVs
 and merges them into one output table.
 
+Input:  text file listing per-lineage stats TSVs (one path per line), text
+        file of IPR IDs to keep (one per line)
+Output: one wide TSV, one row per IPR ID, with each lineage's stats columns
+        prefixed by its label
+
 Usage:
-  python3 all_interpro_sum_stats.py \
-      --tsv_list paths/to/each/lineage/Mann-Whitney or t-test/tsv.txt \
-      --ipr_list list/of/ipr/accessions/one/per/line.txt \
-      --output combined_lineages.tsv
+    python3 all_interpro_sum_stats.py \
+        --tsv_list  lineage_mannwhitney_paths.txt \
+        --ipr_list  ipr_ids.txt \
+        --output    all_lineages_interpro.tsv \
+        [--labels   S,M,A]
 
 Note: 
     - Lineage label is inferred from the filename, or set with --labels

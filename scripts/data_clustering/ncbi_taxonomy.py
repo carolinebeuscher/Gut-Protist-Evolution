@@ -1,16 +1,27 @@
 #! /usr/bin/env python
+"""
+Looks up the NCBI taxonomic lineage (genus up to domain, plus clades) of each
+species in a list.
+
+Input:  species list (one species name per line, first tab column used);
+        optional ete3 taxa.sqlite path
+Output: TSV written to stdout: species, genus, family, order, class, phylum,
+        domain, clade_1, clade_2, clade_3
+
+Usage:
+    python ncbi_taxonomy.py species_list.txt [path/to/taxa.sqlite] > taxonomy.tsv
+
+Without the sqlite path, ete3 uses ~/.etetoolkit/taxa.sqlite. Species not
+found in NCBI are given taxid 1 (root), so their ranks come out NA.
+"""
 from ete3 import NCBITaxa
 import sys
 
-"""
-Grabs lineage information of given species from NCBITaxa
-Usage: 
-    ncbi_taxonomy.py species_list.txt > output.tsv
-"""
 
 def main(argv):
 
-    ncbi = NCBITaxa()
+    taxdb = argv[2] if len(argv) > 2 and argv[2] else None
+    ncbi = NCBITaxa(dbfile=taxdb) if taxdb else NCBITaxa()
 
     # add header
     desired_ranks = ["genus", "family", "order", "class", "phylum", "domain", "clade_1", "clade_2", "clade_3"]

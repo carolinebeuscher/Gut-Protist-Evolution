@@ -1,15 +1,22 @@
 #!/bin/bash
+# Runs alien_index_multiskip.py on one sample's DIAMOND results.
+#
+# Input:  DIAMOND self (_BS.out) and database (_BN.out) results from
+#         diamond.sh, recipient taxid, taxids to skip, ete3 taxa.sqlite
+# Output: <outdir>/<basename>/<basename>_alien.tsv
+#
+# Usage:
+#     alien_skip.sh \
+#         path/to/output/directory \
+#         path/to/alien_index_multiskip.py \
+#         path/to/sample_BS.out \
+#         path/to/sample_BN.out \
+#         recipient_taxid \
+#         skip_taxids \
+#         path/to/taxa.sqlite
+#
+# Recipient is usually 2759 (Eukaryota); skip_taxids is comma-separated.
 
-#Runs Alien Index for HGT analysis on a single sample.
-
-#Usage: alien_skip.sh \
-#    path/to/output/directory \
-#    path/to/alien/script \
-#    path/to/blast/self/output \
-#    path/to/blast/others/output \
-#    recipient/id \
-#    list/of/skip/lineages \
-#    path/to/sqlite/taxa/db
 
 set -euo pipefail
 

@@ -1,12 +1,20 @@
 #!/usr/bin/env python3
 """
-Combine per-species dbCAN CAZyme summary files into one multi-species table.
+Combines per-species clean dbCAN files into one long multi-species table,
+with per-family gene counts/percentages and grouping metadata for each
+species.
+
+Input:  list of per-species dbCAN TXTs (clean_dbcan.py output), list of .faa
+        files (for total gene counts), grouping_key.tsv
+Output: one TSV with columns species, grouping columns, cazyme_family_id,
+        gene_count, total_genes, pct_genes, occurrence_sum, pct_occurrences,
+        scale_factor
 
 Usage:
-    python3 combine_dbcan.py \\
-        --txt-list      list_of_dbcan_txts.txt \\
-        --faa-list      list_of_faa_files.txt \\
-        --grouping-key  grouping_key.tsv \\
+    python3 combine_dbcan.py \
+        --txt-list      list_of_dbcan_txts.txt \
+        --faa-list      list_of_faa_files.txt \
+        --grouping-key  grouping_key.tsv \
         --output        cazyme_combined.tsv
 """
 

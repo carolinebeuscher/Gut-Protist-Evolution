@@ -1,13 +1,19 @@
 #!/bin/bash
-
-#Runs BUSCO for completeness on a single FAA file in protein mode.
-
-#Usage: busco.sh \
-#    path/to/proteome.faa \
-#    path/to/output/directory \
-#    path/to/bind/directory \
-#    path/to/busco.sif \
-#    path/to/lineage
+# Runs BUSCO in protein mode (via Apptainer) to measure the completeness of a
+# single proteome.
+#
+# Input:  proteome FASTA (.faa), BUSCO Apptainer image, BUSCO lineage dataset
+# Output: BUSCO results folder <output directory>/<basename>/, including
+#         short_summary.specific.*.txt
+#
+# Usage:
+#     busco.sh \
+#         path/to/proteome.faa \
+#         path/to/output/directory \
+#         path/to/bind/directory \
+#         path/to/busco.sif \
+#         path/to/lineage_dataset
+#
 
 set -euo pipefail
 

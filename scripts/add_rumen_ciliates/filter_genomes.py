@@ -1,26 +1,20 @@
 #!/usr/bin/env python3
 """
-Filters the genome summary xlsx down to one representative genome per species
-— rows where "Representative genome for each species" == "Yes" — before any
-of the other new-genome scripts run. This is now step 0 of the workflow:
+Keeps one representative genome per species from the RCG_450 genome summary
+sheet: the rows marked "Yes" in its "Representative genome for each species"
+column.
 
-    filter_representative_genomes.py  (this script)
-    generate_sample_ids.py
-    rename_xlsx_genomes.py
-    parse_genome_xlsx.py
-    combine_taxonomy.py
-
-Errors out (rather than silently proceeding) if any species has zero or more
-than one "Yes" row, since either would mean the filtered set no longer has
-exactly one genome per species.
+Input:  RCG_450_summary.xlsx (columns "Genome name", "Taxonomy" and
+        "Representative genome for each species")
+Output: the same sheet with only the representative rows
 
 Usage:
-    python3 filter_representative_genomes.py \\
-        RCG_450_summary.xlsx \\
-        RCG_450_summary_representative.xlsx
+    python3 filter_genomes.py \
+        RCG_450_summary.xlsx \
+        rep_RCG_450_summary.xlsx
 
-Install dependencies:
-    pip install pandas openpyxl
+Stops if any species (the s__ part of Taxonomy) has more than one "Yes" row.
+Species with no "Yes" row are not checked and are simply left out.
 """
 
 import sys
@@ -35,7 +29,7 @@ REP_COL = "Representative genome for each species"
 
 def main():
     if len(sys.argv) != 3:
-        sys.exit("Usage: filter_representative_genomes.py <input.xlsx> "
+        sys.exit("Usage: filter_genomes.py <input.xlsx> "
                   "<output.xlsx>")
 
     xlsx_path   = sys.argv[1]

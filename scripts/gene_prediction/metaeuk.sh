@@ -1,12 +1,18 @@
 #!/bin/bash
+# Runs MetaEuk easy-predict (via Apptainer) to predict genes on a single genome
+# from homology to a protein database.
 #
-#Runs metaeuk easy-predict for gene prediction on a single genome.
+# Input:  genome FASTA (.fna), protein database, MetaEuk Apptainer image
+# Output: metaeuk_out.fas (proteins), metaeuk_out.codon.fas, metaeuk_out.gff and
+#         metaeuk_out.headersMap.tsv in the output directory
 #
-#Usage: metaeuk.sh \
-#    path/to/genome.fna \
-#    path/to/output/directory \
-#    path/to/metaeuk.sif \
-#    path/to/protein_db
+# Usage:
+#     metaeuk.sh \
+#         path/to/genome.fna \
+#         path/to/output/directory \
+#         path/to/metaeuk.sif \
+#         path/to/protein_db
+
 
 set -euo pipefail
 

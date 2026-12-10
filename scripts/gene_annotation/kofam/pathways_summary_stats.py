@@ -1,21 +1,22 @@
 #!/usr/bin/env python3
 """
-Joins kofam_summary.tsv with kegg_pathway_hierarchy.tsv and grouping_key.tsv
-to produce a per-pathway statistics table comparing HA vs FL and aerobic vs anaerobic.
+Tests every KEGG pathway for a difference in percent completeness between HA
+and FL, and between aerobic and anaerobic species (Mann-Whitney U, BH
+corrected).
 
-For each comparison (host_association, aerotolerance) per pathway:
-  - Computes min / max / mean percent completion per group
-  - Runs Mann-Whitney U test (two-sided)
-  - Applies Benjamini-Hochberg FDR correction across all pathways
+Input:  kofam_summary.tsv (kofam_summary.py), kegg_pathway_hierarchy.tsv
+        (build_kegg_pathway_hierarchy.py), grouping_key.tsv
+Output: one TSV, one row per pathway, with its group/supergroup and, for each
+        comparison, per-group min/max/mean completion, MW statistic, p-value,
+        BH p-value and a significance flag
 
 Usage:
-    python3 pathways_summary_stats.py \\
-        --kofam-summary   kofam_summary.tsv \\
-        --pathway-hier    kegg_pathway_hierarchy.tsv \\
-        --grouping-key    grouping_key.tsv \\
-        --output          lifestyle_sumstats.tsv \\
-        [--alpha          0.05]
-
+    python3 pathways_summary_stats.py \
+        --kofam-summary  kofam_summary.tsv \
+        --pathway-hier   kegg_pathway_hierarchy.tsv \
+        --grouping-key   grouping_key.tsv \
+        --output         pathway_sumstats.tsv \
+        [--alpha 0.05]
 """
 
 import argparse

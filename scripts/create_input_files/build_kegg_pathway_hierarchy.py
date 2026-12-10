@@ -4,7 +4,7 @@ Fetches the KEGG pathway hierarchy from https://www.genome.jp/kegg/pathway.html
 and writes a TSV with four columns:
 
     Pathway   Group                           Supergroup   Annot
-    00010     Carbohydrate metabolism         Metabolism   Glycolysis / Gluconeogenesis
+    ko00010     Carbohydrate metabolism         Metabolism   Glycolysis / Gluconeogenesis
 
 Usage:
     python3 build_kegg_pathway_hierarchy.py --output kegg_pathway_hierarchy.tsv
@@ -43,7 +43,7 @@ def parse_hierarchy(html):
       <b>   → subsection number + name          → Group
               e.g. "1.1 Carbohydrate metabolism"
       text  → pathway number + annotation        → Pathway + Annot
-              e.g. "00010 M N\nGlycolysis / Gluconeogenesis"
+              e.g. "ko00010 M N\nGlycolysis / Gluconeogenesis"
     """
     soup = BeautifulSoup(html, "html.parser")
     rows = []
@@ -106,7 +106,7 @@ def parse_hierarchy_from_markdown(html):
 
     # Supergroup lines: "#### 1. Metabolism" or "**1. Metabolism**"
     # Group lines:      "**1.1 Carbohydrate metabolism**"
-    # Pathway lines:    "00010 M N\n[Glycolysis...](...)"
+    # Pathway lines:    "ko00010 M N\n[Glycolysis...](...)"
 
     for line in html.split("\n"):
         line = line.strip()

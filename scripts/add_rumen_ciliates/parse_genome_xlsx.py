@@ -1,29 +1,25 @@
 #!/usr/bin/env python3
 """
-Parses a genome summary xlsx (sample name, genome assembly type, GTDB-style
-taxonomy string) into a TSV with the same rank columns as grouping_key.tsv,
-plus a genome_type column. Does NOT compute host_association/aerotolerance —
-those are added later by add_clustering.py once this is combined with the
-existing taxonomy data.
+Turns the renamed genome summary sheet into grouping-key rows: splits each
+GTDB taxonomy string into rank columns and converts the assembly type to
+genome_type.
 
-Expects columns (by header name, any order): "Genome name", "Genome assembly",
-"Taxonomy" (GTDB format: d__Domain;p__Phylum;c__Class;o__Order;f__Family;
-g__Genus;s__Genus species).
-
-Sample names are written with "_" replaced by "-" to match genomes already
-renamed for hyphen-only naming.
-
-Output columns:
-    sample_id, species, genus, family, order, class, phylum, domain,
-    clade_1, clade_2, clade_3, genome_type
+Input:  renamed genome summary sheet (new_RCG_450_summary.xlsx; columns
+        "Genome name", "Genome assembly", "Taxonomy" in GTDB format
+        d__;p__;c__;o__;f__;g__;s__)
+Output: TSV with columns sample_id, species, genus, family, order, class,
+        phylum, domain, clade_1, clade_2, clade_3, genome_type
 
 Usage:
-    python3 parse_genome_xlsx.py \\
-        RCG_450_summary.xlsx \\
-        new_genomes_taxonomy.tsv
+    python3 parse_genome_xlsx.py \
+        new_RCG_450_summary.xlsx \
+        new_groupings.tsv
 
-Install dependencies:
-    pip install pandas openpyxl
+genome_type: "Monoculture genome" -> monoculture, "Metagenome-assembled
+genome" -> MAG, "Single-cell amplified genome" -> SAG. clade_1-3 are always
+NA. "_" in sample names becomes "-". host_association and aerotolerance are
+added later by combine_taxonomy.py. Stops on any missing rank, unknown
+assembly type or duplicate sample ID.
 """
 
 import sys

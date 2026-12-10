@@ -1,14 +1,20 @@
 #!/usr/bin/env python
-
 """
-Summarizes individual kofam outputs into one multi-species file
+Summarizes per-species KofamScan results into one table of KEGG pathway
+completeness: for each pathway, how many of its KOs each species has.
 
-Usage: 
-python kofam_summary.py \
-    kegg_pathway_ids
-    kegg_orth_and_pathway_corr
-    list_of_filtered_kofam_files
+Input:  KEGG pathway list (pathway_id<TAB>name), pathway-to-KO table
+        (pathway_id<TAB>ko_id), text file listing filtered kofam output files
+Output: TSV written to stdout: Pathway, Annot, Orthcounts, All_orths, then
+        <species>_counts, <species>_percent, <species>_ids for each species
+
+Usage:
+    python kofam_summary.py \
+        kegg_pathways.txt \
+        kegg_orthology_pathways.txt \
+        filtered_kofam_paths.txt > kofam_summary.tsv
 """
+
 
 import sys, os
 

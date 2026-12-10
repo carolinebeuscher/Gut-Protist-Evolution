@@ -1,14 +1,21 @@
 #!/usr/bin/env python3
 """
-Combines per-species InterProScan summary TSVs into one multi-species table.
+Combines per-species InterProScan summary TSVs into one long multi-species
+table, with per-domain gene counts/percentages and grouping metadata.
+
+Input:  list of per-species *_interprosum.tsv files, list of .faa files (for
+        total gene counts), grouping_key.tsv, InterPro entry.list (domain names)
+Output: one TSV with columns species, grouping columns, domain_id,
+        domain_name, gene_count, occurrence_sum, total_genes, pct_genes,
+        pct_occurrences, scale_factor, go_terms, superfamily
 
 Usage:
-    python3 interpro_summary.py \\
-        --tsv-list      list_of_interproscan_tsvs.txt \\
-        --faa-list      list_of_faa_files.txt \\
-        --grouping-key  grouping_key.tsv \\
-        --ipr           entry.list \\
-        --output        all_interpro_sum.tsv
+    python3 interpro_summary.py \
+        --tsv-list      list_of_interprosum_tsvs.txt \
+        --faa-list      list_of_faa_files.txt \
+        --grouping-key  grouping_key.tsv \
+        --ipr           entry.list \
+        --output        all_interpro_summary.tsv
 """
 
 import argparse

@@ -1,14 +1,18 @@
 #!/bin/bash
+# Pulls the top KEGG pathways that differ significantly in completeness between
+# HA and FL, for a set of primary-metabolism pathway groups, into a short table
+# for follow-up.
 #
-# Pulls primary metabolite KEGG pathways that differ significantly in 
-# percent completeness between HA and FL for further investigation.
+# Input:  pathway stats table (pathways_summary_stats.py output); optional list
+#         of pathway IDs to always include
+# Output: TSV with the header plus the top 10 significant pathways per group
+#         (sorted by MW statistic), then any forced pathways, deduplicated
 #
-# For each pathway group, filters for host_association_sig == "yes",
-# sorts by host_association_mw_stat descending, and takes the top 10.
-#
-# Optionally takes a list of pathway IDs (col 1) to include
-# regardless of significance.
-# These are appended after the significant hits and deduplicated.
+# Usage:
+#     bash pull_pathways.sh \
+#         pathway_sumstats.tsv \
+#         key_pathways.tsv \
+#         [optional_pathway_list.txt]
 #
 # Column reference (pathway_sumstats.tsv):
 #   1=Pathway  2=Group  3=Supergroup  4=Annot  5=Orthcounts
@@ -21,13 +25,6 @@
 # To: 
 #    COL_MW_STAT=22
 #    COL_SIG=25
-#
-#
-# Usage:
-#   bash pull_pathways.sh \
-#       pathway_sumstats.tsv \
-#       key_pathways.tsv \
-#       [optional_pathway_list.txt]
 #
 set -euo pipefail
 

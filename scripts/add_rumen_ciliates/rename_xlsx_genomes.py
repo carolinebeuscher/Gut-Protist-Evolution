@@ -1,24 +1,19 @@
 #!/usr/bin/env python3
 """
-Replaces the "Genome name" column of the genome summary xlsx with the short
-sample_ids from generate_sample_ids.py's rename map, so every later step
-(parse_genome_xlsx.py, combine_taxonomy.py, and sample_key.tsv/add_clustering.py)
-already sees the short codes as the sample name.
+Replaces the "Genome name" column of the genome summary sheet with the new
+sample IDs, so later steps see the short IDs.
 
-Writes a NEW xlsx rather than overwriting the input, so you can review before
-replacing the original. Every "Genome name" value in the input must have an
-entry in the rename map — this errors out (rather than leaving a row
-unrenamed) if any are missing, which would otherwise silently produce a mixed
-long-name/short-code file.
+Input:  genome summary sheet (rep_RCG_450_summary.xlsx) and the rename map
+        from generate_sample_ids.py (original_name <tab> new_sample_id)
+Output: a new sheet with renamed genomes (the input is left unchanged)
 
 Usage:
-    python3 rename_xlsx_genomes.py \\
-        RCG_450_summary.xlsx \\
-        new_genome_rename_map.tsv \\
-        RCG_450_summary_renamed.xlsx
+    python3 rename_xlsx_genomes.py \
+        rep_RCG_450_summary.xlsx \
+        genomename_sampleid_key.tsv \
+        new_RCG_450_summary.xlsx
 
-Install dependencies:
-    pip install pandas openpyxl
+Stops if any genome in the sheet is missing from the rename map.
 """
 
 import sys

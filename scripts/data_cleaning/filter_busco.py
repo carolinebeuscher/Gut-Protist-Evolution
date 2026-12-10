@@ -1,21 +1,13 @@
-#!/usr/bin/env python3
+#!/usr/bin/env/python
 """
-Filters proteomes based on BUSCO completeness using an absolute floor
-combined with the Tukey IQR fence.
+Removes low-completeness proteomes: samples below the Tukey IQR fence
+(Q1 - 1.5*IQR) or below an absolute minimum % complete are moved to a
+quarantine folder.
 
-A sample is removed if its %_complete falls below EITHER:
-  - min_complete (an absolute floor, e.g. 10%), or
-  - Q1 - 1.5*IQR (the dynamic Tukey fence computed from the batch)
-
-The floor catches categorical failures (e.g. a near-empty proteome from a
-failed gene prediction) that the IQR fence alone can miss once the batch
-includes genome types with a wide, legitimately-lower expected completeness
-range (MAGs/SAGs) — a heterogeneous batch inflates Q1/IQR enough that the
-fence can end up well below even genuinely broken samples. The IQR fence
-still catches moderate outliers relative to the rest of the batch that a
-fixed floor alone wouldn't.
-
-Removed FAA files are moved to a quarantine directory rather than deleted.
+Input:  busco_summary.tsv (sum_busco.sh), protein directory of <sample>.faa
+        files
+Output: removed .faa files moved to the quarantine directory; text files
+        listing kept and removed samples
 
 Usage:
     python3 filter_busco.py \
@@ -24,8 +16,13 @@ Usage:
         path/to/quarantine_dir \
         kept_samples.txt \
         removed_samples.txt \
-        [min_complete]        # default: 10
+        [min_complete]
+
+notes: 
+    - min_complete defaults to 10 (%)
+    - Files are moved, not deleted, so they can be restored
 """
+
 
 import sys
 import os

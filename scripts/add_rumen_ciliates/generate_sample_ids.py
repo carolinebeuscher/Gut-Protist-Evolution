@@ -1,40 +1,27 @@
 #!/usr/bin/env python3
 """
-Generates short sample_key.tsv-style codes for new genomes, following the
-existing convention (verified against input_files/sample_key.tsv):
-    genus[:2] + species_epithet[:3]           e.g. Dasytricha ruminantium -> Darum
-For informal "Genus sp. TAG" species:
-    genus[:2] + TAG (verbatim)                e.g. Dasytricha sp. RCG4    -> DaRCG4
-When multiple new genomes share the exact same species (or the computed code
-already exists in sample_key.tsv for that same species), every one of them is
-suffixed -1, -2, ... in sample_id order — none are left unsuffixed once there's
-more than one, so an existing bare code in sample_key.tsv is never collided with.
+Makes a short sample ID for each new genome, following the project's naming:
+    first 2 letters of genus + first 3 of species   Dasytricha ruminantium -> Darum
+    first 2 letters of genus + "sp." tag             Dasytricha sp. RCG4    -> DaRCG4
 
-When two DIFFERENT species compute to the same base code (e.g. "Entodinium
-simplex" and "Entodinium simulans" both reducing to "Ensim"), the later one
-(by sort order) gets an "x" appended to its base — "Ensimx" — before any -1/-2
-suffixing is applied, so the two species' codes never overlap. "x" is repeated
-("xx", "xxx", ...) in the rare case of a three-or-more-way collision.
-
-This is step 1 of the new-genome workflow — it runs directly off the raw
-summary xlsx (before parse_genome_xlsx.py), so its rename map can be applied
-to the xlsx's "Genome name" column (see rename_xlsx_genomes.py) before
-parse_genome_xlsx.py ever runs. That way every later step (parse_genome_xlsx.py,
-combine_taxonomy.py, and eventually add_clustering.py via sample_key.tsv)
-already sees the short codes as the sample name.
-
-Does NOT modify sample_key.tsv — writes the new rows to a separate file you
-review and append yourself (`cat <output> >> sample_key.tsv`).
+Input:  genome summary sheet (rep_RCG_450_summary.xlsx; columns "Genome name"
+        and GTDB "Taxonomy"), and the original sample_key.tsv (the IDs
+        already in use)
+Output: new sample_key rows (sample_id <tab> species, no header) and a rename
+        map (original_name <tab> new_sample_id, with header)
 
 Usage:
-    python3 generate_sample_ids.py \\
-        RCG_450_summary.xlsx \\
-        input_files/sample_key.tsv \\
-        new_sample_key_rows.tsv \\
-        new_genome_rename_map.tsv
+    python3 generate_sample_ids.py \
+        rep_RCG_450_summary.xlsx \
+        og_sample_key.tsv \
+        sample_species_key.tsv \
+        genomename_sampleid_key.tsv
 
-Install dependencies:
-    pip install pandas openpyxl
+If two different species give the same code (Entodinium simplex and
+Entodinium simulans -> Ensim), the later one alphabetically gets an "x"
+(Ensimx). If several genomes share a species, or the code is already used
+for that species, they become -1, -2, ... Does not change sample_key.tsv
+itself; add_rumen_ciliates.sh appends the new rows.
 """
 
 import re

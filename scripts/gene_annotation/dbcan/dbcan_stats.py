@@ -1,22 +1,32 @@
 #!/usr/bin/env python3
 """
-Compute FL vs HA (or any two-group comparison) summary statistics for each
-CAZyme family within a taxonomic subset, using pct_genes as the metric.
-Outputs a wide-format table with stat columns per comparison group.
+Tests every CAZyme family for a difference between two groups (default HA vs
+FL) within one taxonomic subset, using Mann-Whitney U with BH correction on
+pct_genes.
 
-Requires the output of combine_dbcan.py as input.
+Input:  combined CAZyme table (combine_dbcan.py output)
+Output: one wide TSV, one row per CAZyme family, with n/mean/median/etc. for
+        each group plus log2fc, mw_statistic, mw_pvalue, mw_pvalue_bh,
+        significant_bh
 
 Usage:
-  python3 dbcan_stats.py \\
-      --input      cazyme_combined.tsv \\
-      --output     cazyme_stats.tsv \\
-      --group      Metamonada \\
-      --group-col  clade_1 \\
+  python3 dbcan_stats.py \
+      --input      cazyme_combined.tsv \
+      --output     cazyme_stats.tsv \
+      --group      Metamonada \
+      --group-col  clade_1 \
       --compare-col host_association
 
   --group-col   : column to subset rows on           (default: phylum)
   --group : the value fo group-col you want to filter by 
   --compare-col : column with two labels to compare  (default: host_association)
+
+log2fc = log2((mean_later + pseudocount) / (mean_earlier + pseudocount))
+    - The pseudocount is small because the metric is a percentage, not a count
+
+For host_association that is log2((mean_HA + 0.01) / (mean_FL + 0.01)): 
+    - positive = higher in HA
+    - negative = higher in FL
 
 """
 
@@ -52,6 +62,9 @@ def parse_args():
                         help="Metric to compare (default: pct_genes)")
     parser.add_argument("--alpha",        type=float, default=0.05,
                         help="Significance threshold after BH correction (default: 0.05)")
+    parser.add_argument("--pseudocount",  type=float, default=0.01,
+                        help="Added to both means before log2fc, so a group "
+                             "mean of 0 doesn't blow up (default: 0.01)")
     return parser.parse_args()
 
 
@@ -70,12 +83,12 @@ def bh_correction(pvalues):
     return adjusted
 
 
-def safe_log2fc(mean_a, mean_b):
-    """log2((mean_a + 1e-6) / (mean_b + 1e-6))."""
-    return round(math.log2((mean_a + 1e-6) / (mean_b + 1e-6)), 6)
+def safe_log2fc(mean_num, mean_den, pseudocount):
+    """log2((mean_num + pseudocount) / (mean_den + pseudocount))."""
+    return round(math.log2((mean_num + pseudocount) / (mean_den + pseudocount)), 6)
 
 
-def compute_group_stats(vals_a, vals_b, label_a, label_b):
+def compute_group_stats(vals_a, vals_b, label_a, label_b, pseudocount):
     """
     Summary stats and Mann-Whitney U for two groups.
     Returns a dict keyed with the actual label names so output columns
@@ -101,7 +114,8 @@ def compute_group_stats(vals_a, vals_b, label_a, label_b):
 
     mean_a = result[f"mean_{label_a}"]
     mean_b = result[f"mean_{label_b}"]
-    result["log2fc"] = (safe_log2fc(mean_a, mean_b)
+    # later label (b, e.g. HA) over earlier label (a, e.g. FL)
+    result["log2fc"] = (safe_log2fc(mean_b, mean_a, pseudocount)
                         if not (math.isnan(mean_a) or math.isnan(mean_b))
                         else float("nan"))
 
@@ -162,13 +176,14 @@ def main():
             compare_labels.add(label)
 
     if not cazymes_seen:
-        sys.exit(f"ERROR: no rows found for {args.group_col}='{args.group}'.\n"
-                 f"  Check the value matches your column exactly (case-insensitive).")
-
-    if len(compare_labels) != 2:
+        print(f"WARNING: no rows found for {args.group_col}='{args.group}' "
+              f"(check the value matches the column, case-insensitive). "
+              f"Writing empty output.", file=sys.stderr)
+    elif len(compare_labels) != 2:
         print(f"WARNING: --compare-col '{args.compare_col}' must have exactly 2 unique "
               f"values in the subset for '{args.group}', found: {compare_labels}. "
               f"Writing empty output.", file=sys.stderr)
+    if len(compare_labels) != 2:
         # Write empty output with header so Snakemake finds the expected file
         # Use whatever label(s) exist so the header is still meaningful
         found = sorted(compare_labels)
@@ -197,7 +212,8 @@ def main():
     for cazyme_id in cazymes:
         vals_a = data[cazyme_id].get(label_a, [])
         vals_b = data[cazyme_id].get(label_b, [])
-        raw_stats[cazyme_id] = compute_group_stats(vals_a, vals_b, label_a, label_b)
+        raw_stats[cazyme_id] = compute_group_stats(vals_a, vals_b, label_a, label_b,
+                                                   args.pseudocount)
 
     # BH correction across all CAZyme families 
     valid = [(caz, raw_stats[caz]["mw_pvalue"])
