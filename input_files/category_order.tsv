@@ -1,0 +1,30 @@
+column	name	plot
+category	Surface & host-invasion proteins	yes
+category	Host glycan & sugar catabolism	yes
+category	Anaerobic energy metabolism	yes
+category	O2 / ROS defence	yes
+category	Oxygen-sensitive radical enzymes	yes
+category	Sulfur metabolism & Fe-S assembly	yes
+category	Cofactor & vitamin biosynthesis	yes
+category	Amino acid & peptide metabolism	yes
+category	Nucleotide metabolism	yes
+category	Phosphonate catabolism	yes
+category	Cell wall & interbacterial antagonism	yes
+category	DNA repair	yes
+category	Bacterial housekeeping	yes
+category	Mobile elements & viruses	yes
+category	Flagged / unclear	no
+category	Glycosylation & glycan synthesis	yes
+category	Lipid metabolism	yes
+category	Membrane transport	yes
+category	Signalling & regulation	yes
+category	Transcription & RNA processing	yes
+category	Protein folding & ubiquitin	yes
+category	Trafficking, cytoskeleton & cilia	yes
+category	Unknown function	no
+surface_category	LRR adhesins	yes
+surface_category	Variant surface antigens	yes
+surface_category	Bacterial-type surface proteins	yes
+surface_category	Adhesion / extracellular modules	yes
+surface_category	Lectins	yes
+surface_category	Surface receptors	yes

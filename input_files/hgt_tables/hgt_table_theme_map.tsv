@@ -1,0 +1,31 @@
+lineage	theme	category	extra_domain_ids
+Stramenopiles	Host/dietary glycan catabolism	Host glycan & sugar catabolism
+Stramenopiles	Anaerobic fermentation	Anaerobic energy metabolism
+Stramenopiles	Oxidative stress defense	O2 / ROS defence	IPR019831,IPR019832,IPR036314,IPR036324
+Stramenopiles	DNA repair	DNA repair
+Stramenopiles	Bacterial housekeeping	Bacterial housekeeping
+Amoebozoans	Anaerobic central carbon metabolism	Anaerobic energy metabolism
+Amoebozoans	Glycoside hydrolases	Host glycan & sugar catabolism
+Amoebozoans	Sugar isomerases / amino sugars	Host glycan & sugar catabolism
+Amoebozoans	Oxygen / oxidative stress	O2 / ROS defence
+Amoebozoans	Oxygen-sensitive radical enzymes	Oxygen-sensitive radical enzymes
+Amoebozoans	Cofactor biosynthesis	Cofactor & vitamin biosynthesis	IPR046469,IPR046470,IPR023227,IPR023228
+Amoebozoans	Sulfur metabolism	Sulfur metabolism & Fe-S assembly
+Amoebozoans	Fe-S cluster assembly	Sulfur metabolism & Fe-S assembly
+Amoebozoans	Amino acid / peptide catabolism	Amino acid & peptide metabolism
+Metamonads	Mucin/host-glycan degradation — cap removal	Host glycan & sugar catabolism
+Metamonads	Mucin/host-glycan degradation — core chain	Host glycan & sugar catabolism
+Metamonads	Mucin/host-glycan degradation — lyases & esterases	Host glycan & sugar catabolism
+Metamonads	Mucin/host-glycan degradation — binding modules	Host glycan & sugar catabolism
+Metamonads	Fucose, both directions	Host glycan & sugar catabolism
+Metamonads	Core metabolism (adds to L2)	Anaerobic energy metabolism
+Metamonads	Nucleotide metabolism	Nucleotide metabolism	IPR042109,IPR042110,IPR042111
+Metamonads	Vitamin B12 / corrinoids	Cofactor & vitamin biosynthesis
+Metamonads	Oxidative stress	O2 / ROS defence
+Metamonads	Peptidoglycan / interbacterial antagonism	Cell wall & interbacterial antagonism
+Metamonads	Sulfur, selenium, Fe-S	Sulfur metabolism & Fe-S assembly
+Metamonads	Phosphonate catabolism	Phosphonate catabolism
+Metamonads	Nitrogen / amino acids	Amino acid & peptide metabolism	IPR033922,IPR014362,IPR006095,IPR006097,IPR006096
+Metamonads	Mobile elements & viruses	Mobile elements & viruses
+Apicomplexa	Cofactor & vitamin biosynthesis	Cofactor & vitamin biosynthesis
+Apicomplexa	Surface and invasion proteins	Surface & host-invasion proteins

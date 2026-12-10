@@ -1,0 +1,33 @@
+Theme	Protein / domain	InterPro IDs	Notes
+Host/dietary glycan catabolism	Class II aldolase / adducin N-terminal	IPR001303, IPR036409	L-fuculose-1-P / L-rhamnulose-1-P aldolase fold
+Host/dietary glycan catabolism	FGGY carbohydrate kinase (all three domains)	IPR000577, IPR018484, IPR018485	Fuculokinase / rhamnulokinase / glycerol kinase family
+Host/dietary glycan catabolism	Alpha-L-rhamnosidase six-hairpin glycosidase domain	IPR035396	
+Host/dietary glycan catabolism	N-acetylmannosamine-6-P epimerase	IPR007260	NanE; sialic acid catabolism
+Host/dietary glycan catabolism	UDP-N-acetyl-D-mannosamine/glucosamine dehydrogenase	IPR028359	
+Host/dietary glycan catabolism	ROK family; BadF/BadG-type ATPase	IPR000600, IPR002731	Amino-sugar/hexose kinases
+Host/dietary glycan catabolism	PTS EIIC	IPR003352	Bacterial PTS sugar uptake
+Host/dietary glycan catabolism	Gfo/Idh/MocA oxidoreductase	IPR000683, IPR004104	
+Host/dietary glycan catabolism	STELLO-like glycosyltransferase	IPR005049	
+Anaerobic fermentation	Glycerol module: glycerol kinase, GldA, MOFRL/glycerate kinase	IPR005999, IPR007835, IPR025286, IPR039760, IPR037035, IPR038614	
+Anaerobic fermentation	Pyruvate-formate lyase-activating enzyme + organic radical-activating enzymes	IPR016431, IPR034457	Glycyl radical enzyme activation
+Anaerobic fermentation	Fe-type ADH/GldA, butanol DH-like, Zn-binding ADH type 2	IPR001670, IPR044731, IPR014187	AdhE-type fermentative route
+Anaerobic fermentation	Iron-sulfur L-serine dehydratase (both subunits + single-chain)	IPR005130, IPR005131, IPR004644	Oxygen-labile anaerobic form
+Anaerobic fermentation	Succinyl-CoA synthetase domains	IPR032875, IPR043938	
+Anaerobic fermentation	HdrA-like heterodisulfide/ferredoxin reductase subunit	IPR039650	
+Anaerobic fermentation	DeoC/FbaB aldolase + deoxyribose-phosphate aldolase	IPR002915, IPR011343	
+Anaerobic fermentation	HpcH/HpaI aldolase; citrate lyase beta	IPR005000, IPR011206	
+Anaerobic fermentation	Enoyl-ACP reductase NADH	IPR014358	FabI, bacterial FAS II
+Oxidative stress defense	Mn/Fe superoxide dismutase	IPR001189 + 4 others	Aerotolerant-anaerobe package
+Oxidative stress defense	LapB rubredoxin metal-binding domain	IPR041166	
+Oxidative stress defense	Antibiotic biosynthesis monooxygenase domain	IPR007138	
+Oxidative stress defense	RidA/YjgF	IPR006056, IPR006175, IPR035959	Reactive enamine cleanup
+DNA repair	Methylguanine DNA methyltransferase (MGMT)	IPR008332, IPR014048, IPR023546, IPR036217, IPR036631	Five entries; alkylation repair
+DNA repair	Pyrimidine dimer DNA glycosylase	IPR004260	
+DNA repair	RadA/Sms	IPR004504	
+DNA repair	RdgB/HAM1 ITPase	IPR002637	
+Bacterial housekeeping	Ribosomal protein bS6	IPR000529	Bacteria-specific
+Bacterial housekeeping	EF-Ts	IPR001816, IPR014039, IPR036402	Bacteria-specific
+Bacterial housekeeping	TruB	IPR014780	
+Bacterial housekeeping	MdtK MATE efflux	IPR048279	
+Bacterial housekeeping	NhaC antiporter	IPR018461	
+Bacterial housekeeping	Decaprenyl diphosphate synthase	IPR001441, IPR036424	

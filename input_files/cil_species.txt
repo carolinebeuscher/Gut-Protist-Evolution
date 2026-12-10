@@ -1,0 +1,213 @@
+Acanthamoeba castellanii
+Achlya hypogyna
+Acytostelium subglobosum
+Anaeramoeba flamelloides
+Anaeramoeba ignava
+Albugo candida
+Aphanomyces astaci
+Aphanomyces cochlioides
+Aphanomyces euteiches
+Aphanomyces invadans
+Aphanomyces stellatus
+Ascophyllum nodosum
+Aureococcus anophagefferens
+Balamuthia mandrillaris
+Blastocystis sp. Blastoise
+Blastocystis sp. BT1
+Blastocystis sp. DL
+Blastocystis sp. JDR
+Blastocystis sp. Nand
+Blastocystis sp. NMH
+Blattamonas nauphoetae
+Bremia lactucae
+Cavenderia fasciculata
+Chaetoceros tenuissimus
+Chrysoparadoxa australica
+Choristocarpus tenellus
+Chrysophaeum taylorii
+Carpediemonas membranifera
+Conticribra weissflogii
+Cafeteria roenbergensis
+Cyclotella atomus
+Cylindrotheca closterium
+Cyclotella cryptica
+Cyclotella cf. meneghiniana
+Cyclostephanos tholiformis
+Dictyostelium discoideum
+Dientamoeba fragilis
+Dictyostelium firmibasis
+Discosporangium mesarthrocarpum
+Discostella pseudostelligera
+Dictyostelium purpureum
+Ectocarpus fasciculatus
+Ectocarpus siliculosus
+Entamoeba dispar
+Entamoeba histolytica
+Entamoeba invadens
+Entamoeba marina
+Entamoeba nuttalli
+Fistulifera solaris
+Fragilaria crotonensis
+Fragilariopsis cylindrus
+Giardia intestinalis
+Globisporangium splendens
+Giardia muris
+Hapterophycus canaliculatus
+Heterosigma akashiwo
+Heterostelium pallidum
+Histomonas meleagridis
+Hondaea fermentalgiana
+Hyaloperonospora brassicae
+Kipferlia bialata
+Laminaria digitata
+Lagenidium giganteum
+Mayamaea pseudoterrestris
+Monocercomonas colubrorum
+Mediolabrus comicus
+Monocercomonoides exilis
+Nannochloropsis salina
+Nitzschia inconspicua
+Peronospora belbahrii
+Pelagomonas calceolata
+Peronospora destructor
+Peronospora effusa
+Peronospora farinosa
+Pelomyxa schiedti
+Peronosclerospora sorghi
+Phytophthora aleatoria
+Phytophthora boehmeriae
+Phytophthora cactorum
+Phytophthora cinnamomi
+Phytophthora citrophthora
+Phaeothamnion confervicola
+Phytophthora fragariae
+Phytophthora fragariaefolia
+Plasmopara halstedii
+Phytophthora idaei
+Phytophthora infestans
+Phytophthora kernoviae
+Phytophthora lilii
+Phytophthora megakarya
+Phytophthora nicotianae
+Phytophthora oleae
+Pentatrichomonas hominis
+Phytophthora pseudosyringae
+Phytophthora ramorum
+Phytophthora rubi
+Phytophthora sojae
+Phaeodactylum tricornutum
+Proteromonas lacertae
+Planoprotostelium fungivorum
+Polysphondylium violaceum
+Paratrimastix pyriformis
+Pseudo-nitzschia multistriata
+Pythium insidiosum
+Pylaiella littoralis
+Pythium oligandrum
+Saprolegnia diclina
+Saprolegnia parasitica
+Scytosiphon promiscuus
+Seminavis robusta
+Skeletonema marinoi
+Skeletonema menzelii
+Skeletonema potamos
+Spironucleus salmonicida
+Streblomastix strix
+Stephanocyclus meneghinianus
+Stephanodiscus triporus
+Trichomitus batrachorum
+Tritrichomonas casperi
+Tetraparma gracilis
+Tritrichomonas foetus
+Trichomonas gallinae
+Thraustotheca clavata
+Thalassiosira exigua
+Thalassiosira oceanica
+Thalassiosira profunda
+Thalassiosira pseudonana
+Tieghemostelium lacteum
+Tritrichomonas musculus
+Triparma columacea
+Triparma laevis f. inornata
+Tribonema minus
+Triparma retinervis
+Triparma strigata
+Triparma verrucosa
+Trichomonas tenax
+Trichomonas vaginalis
+Cryptosporidium parvum
+Plasmodium falciparum
+Eimeria stiedae 
+Cyclospora cayetanensis
+Cystoisospora suis
+Toxoplasma gondii
+Dasytricha ruminantium
+Diplodinium dentatum
+Diplodinium flabellum
+Enoploplastron triloricatum
+Entodinium bursa
+Entodinium caudatum
+Entodinium longinucleatum
+Epidinium cattanei
+Epidinium caudatum
+Isotricha intestinalis
+Isotricha prostoma
+Isotricha sp. YL-2021a
+Isotricha sp. YL-2021b
+Metadinium minorum
+Ophryoscolex caudatus
+Ostracodinium dentatum
+Ostracodinium gracile
+Polyplastron multivesiculatum
+Tetrahymena thermophila
+Dasytricha sp. RCG1
+Dasytricha sp. RCG2
+Dasytricha sp. RCG3
+Dasytricha sp. RCG4
+Dasytricha sp. RCG5
+Dasytricha sp. RCG6
+Isotricha sp. RCG1
+Isotricha sp. RCG2
+Isotricha sp. RCG3
+Isotricha sp. RCG4
+Isotricha sp. RCG5
+Isotricha sp. RCG6
+Isotricha sp. RCG7
+Isotricha sp. RCG8
+Isotricha sp. RCG9
+Isotricha sp. RCG10
+Unknown genus 1 sp. RCG1
+Charonina ventriculi
+Unknown genus 2 sp. RCG1
+Eremoplastron rostratum
+Eudiplodinium maggii
+Diplodinium sp. RCG1
+Unknown genus 3 sp. RCG1
+Diploplastron affine
+Epidinium sp. RCG1
+Epidinium sp. RCG2
+Ophryoscolex purkynjei
+Ostracodinium mammosum
+Polyplastron sp. RCG1
+Entodinium bovis
+Entodinium dilobum
+Entodinium dubardi
+Entodinium ekendrae
+Entodinium furca
+Entodinium nanellum
+Entodinium ovinum
+Entodinium parvum
+Entodinium rectangulatum
+Entodinium simplex
+Entodinium simulans
+Entodinium vorax
+Entodinium sp. RCG1
+Entodinium sp. RCG2
+Entodinium sp. RCG3
+Entodinium sp. RCG4
+Entodinium sp. RCG5
+Entodinium sp. RCG6
+Entodinium sp. RCG7
+Entodinium sp. RCG8
+Entodinium sp. RCG9
+Triadinium caudatum

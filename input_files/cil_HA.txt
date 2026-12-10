@@ -1,0 +1,104 @@
+Blastocystis sp. Blastoise
+Blastocystis sp. BT1
+Blastocystis sp. DL
+Blastocystis sp. JDR
+Blastocystis sp. Nand
+Blastocystis sp. NMH
+Blattamonas nauphoetae
+Charonina ventriculi
+Cryptosporidium parvum
+Cyclospora cayetanensis
+Cystoisospora suis
+Dasytricha ruminantium
+Dasytricha sp. RCG1
+Dasytricha sp. RCG2
+Dasytricha sp. RCG3
+Dasytricha sp. RCG4
+Dasytricha sp. RCG5
+Dasytricha sp. RCG6
+Dientamoeba fragilis
+Diplodinium dentatum
+Diplodinium flabellum
+Diplodinium sp. RCG1
+Diploplastron affine
+Eimeria stiedai
+Enoploplastron triloricatum
+Entamoeba dispar
+Entamoeba histolytica
+Entamoeba invadens
+Entamoeba marina
+Entamoeba nuttalli
+Entodinium bovis
+Entodinium bursa
+Entodinium caudatum
+Entodinium dilobum
+Entodinium dubardi
+Entodinium ekendrae
+Entodinium furca
+Entodinium longinucleatum
+Entodinium nanellum
+Entodinium ovinum
+Entodinium parvum
+Entodinium rectangulatum
+Entodinium simplex
+Entodinium simulans
+Entodinium sp. RCG1
+Entodinium sp. RCG2
+Entodinium sp. RCG3
+Entodinium sp. RCG4
+Entodinium sp. RCG5
+Entodinium sp. RCG6
+Entodinium sp. RCG7
+Entodinium sp. RCG8
+Entodinium sp. RCG9
+Entodinium vorax
+Epidinium cattanei
+Epidinium caudatum
+Epidinium sp. RCG1
+Epidinium sp. RCG2
+Eremoplastron rostratum
+Eudiplodinium maggii
+Giardia intestinalis
+Giardia muris
+Histomonas meleagridis
+Isotricha intestinalis
+Isotricha prostoma
+Isotricha sp. RCG1
+Isotricha sp. RCG10
+Isotricha sp. RCG2
+Isotricha sp. RCG3
+Isotricha sp. RCG4
+Isotricha sp. RCG5
+Isotricha sp. RCG6
+Isotricha sp. RCG7
+Isotricha sp. RCG8
+Isotricha sp. RCG9
+Isotricha sp. YL-2021a
+Isotricha sp. YL-2021b
+Metadinium minorum
+Monocercomonas colubrorum
+Monocercomonoides exilis
+Ophryoscolex caudatus
+Ophryoscolex purkynjei
+Ostracodinium dentatum
+Ostracodinium gracile
+Ostracodinium mammosum
+Pentatrichomonas hominis
+Plasmodium falciparum
+Polyplastron multivesiculatum
+Polyplastron sp. RCG1
+Proteromonas lacertae
+Spironucleus salmonicida
+Streblomastix strix
+Toxoplasma gondii
+Triadinium caudatum
+Trichomitus batrachorum
+Trichomonas gallinae
+Trichomonas tenax
+Trichomonas vaginalis
+Tritrichomonas casperi
+Tritrichomonas foetus
+Tritrichomonas musculus
+Unknown genus 1 sp. RCG1
+Unknown genus 2 sp. RCG1
+Unknown genus 3 sp. RCG1

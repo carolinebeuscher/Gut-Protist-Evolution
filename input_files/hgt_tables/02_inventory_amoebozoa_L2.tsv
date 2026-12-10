@@ -1,0 +1,50 @@
+Theme	Protein / domain	InterPro IDs	Notes
+Anaerobic central carbon metabolism	PPi-dependent PFK PfpB + ATP-dependent PFK	IPR011183; IPR022953, IPR000023, IPR035966	PPi-PFK + PPDK + ACD + class I fumarase = canonical anaerobic signature (as in Blastocystis, Entamoeba, Trichomonas)
+Anaerobic central carbon metabolism	Pyruvate phosphate dikinase + pyruvate kinase	IPR010121, IPR002192, IPR000121, IPR008279, IPR036637; IPR015813, IPR040442	
+Anaerobic central carbon metabolism	Class II fructose-bisphosphate aldolase	IPR000771, IPR011289	Metal-dependent, bacterial/fungal/protist type
+Anaerobic central carbon metabolism	BPG-independent phosphoglycerate mutase	IPR005995, IPR011258, IPR036646, IPR006124	iPGM form
+Anaerobic central carbon metabolism	Acetate-CoA ligase [ADP-forming]	IPR014089	ACD; substrate-level ATP from acetyl-CoA
+Anaerobic central carbon metabolism	Acetate/propionate kinase + aliphatic acid kinase	IPR004372, IPR000890	AckA
+Anaerobic central carbon metabolism	Bifunctional aldehyde-alcohol dehydrogenase	IPR012079, IPR034789	AdhE
+Anaerobic central carbon metabolism	Malic enzyme, bacterial NAD-binding type	IPR001891, IPR012301, IPR012302, IPR037062, IPR045213	
+Anaerobic central carbon metabolism	Transketolase (full set) + 6-phosphogluconate DH	IPR033247, IPR005478, IPR005474, IPR005475, IPR033248, IPR009014, IPR029061; IPR013328, IPR008927	Both PPP branches
+Anaerobic central carbon metabolism	Fumarate hydratase class I + fumarase C + fumarate lyase superfamily	IPR011167, IPR004646, IPR004647, IPR036660; IPR018951; IPR000362, IPR022761, IPR024083, IPR008948	
+Glycoside hydrolases	GH2 β-galactosidase/β-glucuronidase	IPR006103, IPR006102, IPR036156	With GH92: host-glycan/mucin signal
+Glycoside hydrolases	GH3 β-glucosidase/NagZ	IPR001764, IPR002772, IPR036881, IPR036962	
+Glycoside hydrolases	GH5 cellulase/mannanase clan	IPR001547	
+Glycoside hydrolases	GH13 oligo-1,6-glucosidase; maltogenic amylase	IPR045857, IPR032091	
+Glycoside hydrolases	GH92 α-1,2-mannosidase	IPR012939, IPR005887, IPR041371	Ca²⁺-dependent, almost exclusively bacterial; mucin/N-glycan mannose trimming
+Glycoside hydrolases	Accessory: carbohydrate-binding; FN3-like	IPR014718, IPR026891	
+Sugar isomerases / amino sugars	L-fucose isomerase	IPR009015	FucI
+Sugar isomerases / amino sugars	L-arabinose isomerase	IPR003762	AraA
+Sugar isomerases / amino sugars	Glucosamine-6-phosphate deaminase	IPR004547, IPR006148	NagB
+Sugar isomerases / amino sugars	Tagatose/fructose phosphokinase; UDP-glucose 4-epimerase; GDP-mannose pyrophosphorylase; LacX; Cof HAD phosphatase	IPR017583, IPR005886, IPR049577, IPR037481, IPR000150	
+Oxygen / oxidative stress	Rubrerythrin	IPR003251, IPR048574	Peroxide reduction without catalase
+Oxygen / oxidative stress	Hydroxylamine reductase / hybrid cluster protein (prismane set)	IPR010048, IPR004137, IPR011254, IPR016099, IPR016100	
+Oxygen / oxidative stress	Nitroreductases	IPR029479, IPR000415, IPR029478	Metronidazole-activation family
+Oxygen / oxidative stress	Methionine sulfoxide reductases A and B	IPR002569, IPR036509, IPR028427, IPR002579	
+Oxygen / oxidative stress	Ferritin-like; glyoxalase/bleomycin resistance	IPR012347, IPR009078; IPR004360, IPR029068	
+Oxygen / oxidative stress	Electron carriers: flavodoxin-like, α-helical ferredoxin, 3Fe-4S ferredoxin, BFD-like [2Fe-2S]	IPR003680, IPR009051, IPR001080, IPR007419, IPR041854	
+Oxygen-sensitive radical enzymes	Anaerobic RNR (class III) + activating enzyme + ATP-cone	IPR012833, IPR012837, IPR005144	Functions only without oxygen
+Oxygen-sensitive radical enzymes	PFL-activating enzyme; organic radical-activating enzymes	IPR016431, IPR034457	
+Oxygen-sensitive radical enzymes	AmmeMemoRadiSam radical SAM + protein A, MEMO1, AMMECR1	IPR027596, IPR027623, IPR002737, IPR002733, IPR023473, IPR036071, IPR027485	
+Cofactor biosynthesis	Thiamin: thiamin pyrophosphokinase (complete) + HMP-P deformylase/desuccinylase	IPR006282, IPR007371, IPR007373, IPR036371, IPR036759; IPR010182	
+Cofactor biosynthesis	CoA/pantothenate: CoaBC, PanE, CoA-binding	IPR005252, IPR007085, IPR035929; IPR003710, IPR013752, IPR013332; IPR003781	
+Cofactor biosynthesis	NAD salvage: nicotinate PRTase; CinA	IPR006406, IPR007229, IPR036068, IPR040727, IPR041525; IPR008136, IPR036653	
+Cofactor biosynthesis	Isoprenoid: FMN-dependent IPP isomerase (type II) + polyprenyl synthetase	IPR011179; IPR000092, IPR008949	Bacterial IDI
+Cofactor biosynthesis	Flavin: flavin prenyltransferase-like, FMN-binding split barrel, PNP oxidase N-term	IPR036551, IPR003382, IPR012349, IPR011576	
+Cofactor biosynthesis	SAM/methionine: MTA/SAH nucleosidase; SAM hydroxide adenosyltransferase set	IPR010049; IPR002747 + 4 domains	Fluorinase/chlorinase family — unusual
+Sulfur metabolism	ATP sulfurylase, prokaryotic type	IPR020792, IPR002650, IPR024951, IPR025980	
+Sulfur metabolism	Cysteine synthase CysK + serine acetyltransferase	IPR005859, IPR005856; IPR045304, IPR042122	Complete cysteine biosynthesis
+Sulfur metabolism	ComA and ComB	IPR003830, IPR036112, IPR005238, IPR036702	Coenzyme M biosynthesis; classically archaeal
+Sulfur metabolism	Alkyl/aryl sulfatase	IPR044097, IPR029228, IPR029229, IPR038536	
+Sulfur metabolism	Cys/Met PLP enzymes; C-S lyase PatB	IPR000277, IPR027619	
+Fe-S cluster assembly	NifU (N-term, C-term, full-length) + cysteine desulfurase	IPR002871, IPR001075, IPR016217; IPR016454	NIF-type system
+Fe-S cluster assembly	NUBP1/Nbp35	IPR028601	Eukaryotic CIA factor
+Amino acid / peptide catabolism	Peptidases: M1 aminopeptidase N, M16 pitrilysin, M20/M20B/M20C	IPR001930, IPR014782, IPR034016, IPR045357, IPR024571; IPR007863, IPR013578; IPR002933, IPR011650, IPR010161, IPR001160, IPR036264	
+Amino acid / peptide catabolism	Arginine/ornithine: arginase, ornithine cyclodeaminase, Orn/Lys/Arg decarboxylase	IPR014033, IPR006035; IPR003462, IPR023401; IPR000310, IPR011193, IPR008286, IPR036633	
+Amino acid / peptide catabolism	Serine route: phosphoserine aminotransferase, phosphoserine phosphatase	IPR022278; IPR004469, IPR049148	
+Amino acid / peptide catabolism	Threonine dehydratase (catabolic); tryptophan synthase β / PALP fold	IPR005789; IPR001926, IPR036052	
+Amino acid / peptide catabolism	P5C reductase	IPR000304, IPR028939, IPR029036	Proline
+Amino acid / peptide catabolism	AsnA; N-carbamoyl-amino-acid amidohydrolase; carbon-nitrogen hydrolase	IPR004618; IPR010158; IPR003010, IPR036526	
+Amino acid / peptide catabolism	Aldehyde dehydrogenase (full set)	IPR015590, IPR016161, IPR016162, IPR016163	

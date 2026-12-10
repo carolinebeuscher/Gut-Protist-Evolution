@@ -1,0 +1,70 @@
+Theme	Protein / domain	InterPro IDs	Notes
+Mucin/host-glycan degradation — cap removal	Sialidase (GH33)	IPR011040, IPR026856, IPR036278	
+Mucin/host-glycan degradation — cap removal	α-L-fucosidase GH29; GH95 α-1,2-fucosidase	IPR000933, IPR016518, IPR049053; IPR027414	
+Mucin/host-glycan degradation — cap removal	α-N-acetylglucosaminidase GH89 (full set)	IPR007781, IPR024240, IPR024732, IPR024733	
+Mucin/host-glycan degradation — cap removal	α-L-rhamnosidase (complete, four domains)	IPR013737, IPR008902, IPR035396, IPR035398	
+Mucin/host-glycan degradation — core chain	GH2 β-galactosidase/β-glucuronidase/β-mannosidase (8 entries)	IPR006101, IPR006103, IPR006102, IPR006104, IPR004199, IPR032312, IPR040605, IPR041625, IPR032311	IPR032311 = DUF4982
+Mucin/host-glycan degradation — core chain	β-hexosaminidase GH20	IPR015882, IPR015883, IPR025705, IPR029018	
+Mucin/host-glycan degradation — core chain	GH98 endo-β-galactosidase + CBM	IPR013222	Blood-group antigen cleaving
+Mucin/host-glycan degradation — core chain	GH101-related GHL1–GHL3	IPR021459	Endo-α-GalNAcase/O-glycopeptidase clan
+Mucin/host-glycan degradation — core chain	GH92 α-1,2-mannosidase; metal-independent α-mannosidase	IPR012939, IPR005887, IPR041371; IPR008313	
+Mucin/host-glycan degradation — core chain	GH27/GH36 α-galactosidase, raffinose family	IPR002241, IPR002252, IPR031704, IPR031705, IPR038417, IPR041233	
+Mucin/host-glycan degradation — core chain	GH30; GH32 invertase/fructanase; GH37 trehalase; GH3; GH25 lysozyme	IPR001139, IPR033453, IPR033452; IPR001362, IPR013148, IPR013189; IPR001661; IPR001764, IPR002772, IPR036881, IPR036962; IPR002053	
+Mucin/host-glycan degradation — core chain	GH13 starch cluster: cyclomaltodextrinase, trehalose synthase/α-amylase, oligo-1,6-glucosidase, maltogenic amylase, glycoamylase-like	IPR015171, IPR019492, IPR012810, IPR045857, IPR032091, IPR019282	
+Mucin/host-glycan degradation — core chain	Endo-β-1,6-galactanase; exo-β-D-glucosaminidase/endo-β-mannosidase	IPR039514, IPR039743; IPR043534, IPR041351	
+Mucin/host-glycan degradation — lyases & esterases	Heparinase II/III-like; chondroitin AC/alginate lyase	IPR012480, IPR008929	GAG degradation
+Mucin/host-glycan degradation — lyases & esterases	SGNH esterase, carboxylesterase type B, BD-FAE, α/β hydrolase fold-3	IPR032740, IPR002018, IPR049492, IPR013094	
+Mucin/host-glycan degradation — lyases & esterases	GH/deacetylase β/α barrel, LmbE-like, GlcNAc-PI deacetylase-related	IPR011330, IPR024078, IPR003737	
+Mucin/host-glycan degradation — binding modules	CBM9, C-type lectin fold, lectin-like, NPCBM, mannosidase Ig/CBM, FN3-like, PGBD	IPR010502, IPR016187, IPR040528, IPR038637, IPR041447, IPR026891, IPR036366	Order matches textbook mucin O-glycan stripping (Bacteroides, Akkermansia, R. gnavus)
+Fucose, both directions	L-fucose isomerase; FGGY kinase	IPR009015; IPR000577, IPR018484, IPR018485	Plus the fucosidases above
+Fucose, both directions	GDP-mannose 4,6-dehydratase	IPR006368	De novo GDP-fucose
+Fucose, both directions	GDP-L-fucose synthase	IPR028614	De novo GDP-fucose
+Fucose, both directions	GDP-fucose pyrophosphorylase	IPR012887	Salvage route
+Fucose, both directions	Fucosyltransferase GT11	IPR002516	Surface fucosylation / host mimicry
+Core metabolism (adds to L2)	Pyruvate:ferredoxin oxidoreductase (PFOR), 8 entries	IPR011895, IPR019456, IPR002880, IPR002869, IPR033412, IPR037112, IPR019752, IPR011766	Activates metronidazole
+Core metabolism (adds to L2)	PEP carboxykinase (GTP) + PEP carboxylase	IPR008209, IPR008210, IPR035077, IPR035078, IPR013035; IPR021135, IPR022805	Anaplerosis both ways
+Core metabolism (adds to L2)	SDH/fumarate reductase flavoprotein + flavocytochrome c	IPR003953, IPR027477; IPR010960	Fumarate respiration
+Core metabolism (adds to L2)	GAPDH type I; pyruvate kinase (full)	IPR006424, IPR020828, IPR020829, IPR020831; IPR001697, IPR015793, IPR015795, IPR015806, IPR011037, IPR036918	
+Core metabolism (adds to L2)	PFK: ATP-dependent prokaryotic + PPi-dependent TP0108-type	IPR012003, IPR012004	
+Core metabolism (adds to L2)	DhaK/DhaL + glycerol dehydrogenase	IPR004006, IPR004007, IPR036117; IPR016205	Oxidative glycerol route
+Core metabolism (adds to L2)	α-acetolactate decarboxylase	IPR005128	Acetoin/butanediol branch
+Core metabolism (adds to L2)	Isocitrate dehydrogenase NADP, prokaryotic	IPR004439	
+Core metabolism (adds to L2)	Sugar kinases: xylulokinase, gluconate kinase, galactokinase, F1P kinase, tagatose/fructose phosphokinase, type III pantothenate kinase	IPR006000, IPR006002, IPR022963, IPR022463, IPR017583, IPR004619	
+Nucleotide metabolism	RNR class I (large + small) and class II (AdoCbl-dependent)	IPR000788, IPR013509, IPR008926, IPR000358, IPR033909, IPR012348; IPR013344	Contrasts with L2's class III
+Nucleotide metabolism	Purine: IMPDH, GMP synthase, adenylosuccinate synthetase & lyase, HGPRT, PNP DeoD, PNP-I, adenine deaminase	IPR001093, IPR005990; IPR001674, IPR004739, IPR022955; IPR001114 + 3; IPR004769, IPR019468; IPR005904; IPR004402; IPR011270; IPR006679, IPR026912	
+Nucleotide metabolism	Pyrimidine: CTP synthase, cytidylate kinase, uridine kinase, uracil PRTase, ThyX, DHODH	IPR004468, IPR017456, IPR033828; IPR003136, IPR011994; IPR026008; IPR005765, IPR034332; IPR003669, IPR036098; IPR005720, IPR023359	ThyX = flavin-dependent alternative to ThyA
+Vitamin B12 / corrinoids	Corrinoid adenosyltransferase PduO/GlcC	IPR005624, IPR038084	
+Vitamin B12 / corrinoids	ATP:cob(I)alamin adenosyltransferase CobA/CobO/BtuR	IPR003724	
+Vitamin B12 / corrinoids	Cobalamin-independent methionine synthase MetE	IPR002629, IPR038071	B12-sparing route
+Oxidative stress	Desulfoferrodoxin / superoxide reductase	IPR002742, IPR036073	Reduces superoxide without producing O₂
+Oxidative stress	Rubrerythrin; rubredoxin-oxygen oxidoreductase	IPR003251, IPR048574; IPR016440	Terminal O₂ reduction
+Oxidative stress	Flavodoxin/NOS fold	IPR008254	Flavodiiron family
+Oxidative stress	RIC protein; hydroxylamine reductase/prismane	IPR019903; IPR010048, IPR004137, IPR011254, IPR016099, IPR016100	
+Oxidative stress	Tpx, redoxin, thioredoxin reductase, AhpD	IPR002065, IPR013740, IPR005982, IPR003779, IPR029032	
+Oxidative stress	MsrA and MsrB	IPR002569, IPR036509, IPR002579, IPR028427	
+Oxidative stress	Iron storage: ferritin, ferritin/DPS, hemerythrin-like	IPR001519, IPR008331, IPR012312	
+Oxidative stress	Ovothiol biosynthesis: OvoA methyltransferase, 5-histidylcysteine sulfoxide synthase	IPR027625, IPR027577	Unusual LMW thiol antioxidant
+Peptidoglycan / interbacterial antagonism	Mur ligases incl. MurC	IPR000713, IPR004101, IPR005758	
+Peptidoglycan / interbacterial antagonism	MurNAc-L-Ala amidase; D-Ala-D-Ala carboxypeptidase; peptidase M15A	IPR002508, IPR003709, IPR013230	
+Peptidoglycan / interbacterial antagonism	NLPC/P60 endopeptidase	IPR000064	
+Peptidoglycan / interbacterial antagonism	Cell wall amidase Dae2/Tae2-like	IPR047746	T6SS amidase effectors
+Peptidoglycan / interbacterial antagonism	GH25 lysozyme; β-lactamase-related	IPR002053; IPR001466, IPR012338	
+Peptidoglycan / interbacterial antagonism	Zinc-dependent phospholipase C	IPR001531	α-toxin family
+Sulfur, selenium, Fe-S	SUF system: SufB, SufBD, SufC	IPR010231; IPR000825, IPR045595, IPR037284; IPR010230	L2 uses NIF instead
+Sulfur, selenium, Fe-S	Sulfatase-modifying factor / FGE	IPR005532, IPR042095	Activates sulfatases; pairs with GAG lyases
+Sulfur, selenium, Fe-S	ThiI; TsuA/YedE	IPR003720, IPR020536; IPR007272	
+Sulfur, selenium, Fe-S	Selenium cofactor biosynthesis YqeC	IPR017587	
+Sulfur, selenium, Fe-S	L-methionine γ-lyase	IPR006237	H₂S from methionine
+Phosphonate catabolism	PhnX phosphonoacetaldehyde hydrolase	IPR006323	Complete AEP degradation route
+Phosphonate catabolism	2-aminoethylphosphonate–pyruvate transaminase	IPR012703, IPR024169	
+Nitrogen / amino acids	Glutamate dehydrogenase	five entries	
+Nitrogen / amino acids	Glutamine synthetase incl. type III; PII regulators	IPR022147, IPR008146, IPR014746, IPR040577; IPR011322, IPR015867	
+Nitrogen / amino acids	Alanine DH; branched-chain aminotransferase	IPR008141, IPR007886, IPR007698; IPR005786, IPR033939, IPR043131, IPR001544	
+Nitrogen / amino acids	Glutamate decarboxylase; glycine cleavage P; threonine aldolase; SAH hydrolase	IPR010107; IPR020581, IPR049316; IPR026273, IPR001597; IPR000043, IPR015878, IPR042172	
+Nitrogen / amino acids	Peptidases: M3A/M3B, M20/M20A/M20B, S33, S51, C26, C39-like, C70 AvrRpt2, DPP IV, M74	IPR001567, IPR045090, IPR004438, IPR013647, IPR042088; IPR017141, IPR047177, IPR010161; IPR002469; IPR009045	
+Mobile elements & viruses	Transposases IS204/IS1001/IS1096/IS1165 ZF, ISL3; integrase core	IPR029261, IPR047951; IPR001584	
+Mobile elements & viruses	NrS-1 polymerase-like helicase; SF3 helicase; family B polymerase; DNA/RNA pol superfamily; palm domain	IPR045455, IPR000605, IPR004868, IPR043502, IPR023211	With KilA-N and A32: points to a large DNA virus / NCLDV-like element
+Mobile elements & viruses	KilA/APSES-type HTH	IPR018004, IPR036887	
+Mobile elements & viruses	Poxvirus A32 ATPase	IPR006758	Packaging ATPase
+Mobile elements & viruses	CRESS-DNA virus Rep	IPR049912	Also in L2
+Mobile elements & viruses	Bor	IPR010438	Lambda phage lipoprotein
