@@ -1,0 +1,14 @@
+# Used by: plot_busco, plot_kofam_modules, plot_interpro, plot_dbcan,
+#          plot_orthogroup_volcano, plot_alien_hist, plot_hgt
+name: r_plots
+channels:
+  - conda-forge
+  - defaults
+dependencies:
+  - r-base>=4.2
+  - r-readr
+  - r-dplyr
+  - r-tidyr
+  - r-ggplot2>=3.4
+  - r-scales
+  - r-ggrepel    # optional: nicer labels in the orthogroup volcano plot
