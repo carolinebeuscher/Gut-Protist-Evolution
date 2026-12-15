@@ -7,7 +7,8 @@ index tables by matching gene IDs.
 Input:  one or more alien TSVs, the matching *_interprosum.tsv files (same
         order), optional matching dbCAN files
 Output: one <sample>_alien_ipr.tsv per alien file (next to the alien file, or
-        in --outdir)
+        in --outdir). A contig-QC cleaned input (<sample>_alien.clean.tsv)
+        gives the same name, <sample>_alien_ipr.tsv.
 
 Usage:
     python3 add_ipr_caz.py \
@@ -124,6 +125,10 @@ def process_trio(alien_path, ipr_path, dbcan_path, cols, outdir):
 
     # Build output path
     alien_stem = os.path.splitext(os.path.basename(alien_path))[0]  # e.g. Gint_alien
+    # contig-QC cleaned tables are <sample>_alien.clean.tsv; drop ".clean" so
+    # the output is still <sample>_alien_ipr.tsv (the name Snakemake expects)
+    if alien_stem.endswith(".clean"):
+        alien_stem = alien_stem[:-len(".clean")]
     out_name   = f"{alien_stem}_ipr.tsv"
     out_dir    = outdir if outdir else os.path.dirname(os.path.abspath(alien_path))
     out_path   = os.path.join(out_dir, out_name)
@@ -208,3 +213,4 @@ def main():
 
 if __name__ == "__main__":
     main()
+
